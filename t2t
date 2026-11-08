@@ -1,4 +1,10 @@
 #!/bin/bash
+# to get verbose output, `export T2TVERBOSE=1` and ensure that `support.mjs`
+# contains a function for pbplog, e.g.
+# function pbplog (s) {
+#     console.error (s);
+# }
+
 set -e
 
 if [ "$#" -eq 1 ]; then
