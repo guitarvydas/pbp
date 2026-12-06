@@ -28,7 +28,9 @@ function clone_port (s) {                              /* line 19 */
 /*  Utility for making a `Mevent`. Used to safely "seed“ mevents *//* line 23 */
 /*  entering the very top of a network. */             /* line 24 */
 function make_mevent (port,datum) {                    /* line 25 */
+
     let p = clone_string ( port)                       /* line 26 */;
+
     let  m =  new Mevent ();                           /* line 27 */;
     m.port =  p;                                       /* line 28 */
     m.payload =  datum.clone ();                       /* line 29 */
@@ -37,6 +39,7 @@ function make_mevent (port,datum) {                    /* line 25 */
 
 /*  Clones a mevent. Primarily used internally for “fanning out“ a mevent to multiple destinations. *//* line 33 */
 function mevent_clone (mev) {                          /* line 34 */
+
     let  m =  new Mevent ();                           /* line 35 */;
     m.port = clone_port ( mev.port)                    /* line 36 */;
     m.payload =  mev.payload.clone ();                 /* line 37 */

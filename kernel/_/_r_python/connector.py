@@ -30,6 +30,7 @@ class Receiver:
         self.component =  None                         #line 36#line 37
                                                        #line 38
 def mkSender (name,component,port):                    #line 39
+
     s =  Sender ()                                     #line 40
     s.name =  name                                     #line 41
     s.component =  component                           #line 42
@@ -37,6 +38,7 @@ def mkSender (name,component,port):                    #line 39
     return  s                                          #line 44#line 45#line 46
 
 def mkReceiver (name,component,port,q):                #line 47
+
     r =  Receiver ()                                   #line 48
     r.name =  name                                     #line 49
     r.component =  component                           #line 50

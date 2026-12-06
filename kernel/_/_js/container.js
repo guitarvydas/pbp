@@ -1,10 +1,14 @@
 function create_down_connector (container,proto_conn,connectors,children_by_id) {/* line 1 */
     /*  JSON: {;dir': 0, 'source': {'name': '', 'id': 0}, 'source_port': '', 'target': {'name': 'Echo', 'id': 12}, 'target_port': ''}, *//* line 2 */
+
     let  connector =  new Connector ();                /* line 3 */;
     connector.direction =  "down";                     /* line 4 */
     connector.sender = mkSender ( container.name, container, proto_conn [ "source_port"])/* line 5 */;
+
     let target_proto =  proto_conn [ "target"];        /* line 6 */
+
     let id_proto =  target_proto [ "id"];              /* line 7 */
+
     let target_component =  children_by_id [id_proto]; /* line 8 */
     if (( target_component ==  null)) {                /* line 9 */
       load_error ( ( "internal error: .Down connection target internal error ".toString ()+ ( proto_conn [ "target"]) [ "name"].toString ()) )/* line 10 */
@@ -16,9 +20,12 @@ function create_down_connector (container,proto_conn,connectors,children_by_id) 
 }
 
 function create_across_connector (container,proto_conn,connectors,children_by_id) {/* line 17 */
+
     let  connector =  new Connector ();                /* line 18 */;
     connector.direction =  "across";                   /* line 19 */
+
     let source_component =  children_by_id [(( proto_conn [ "source"]) [ "id"])];/* line 20 */
+
     let target_component =  children_by_id [(( proto_conn [ "target"]) [ "id"])];/* line 21 */
     if ( source_component ==  null) {                  /* line 22 */
       load_error ( ( "internal error: .Across connection source not ok ".toString ()+ ( proto_conn [ "source"]) [ "name"].toString ()) )/* line 23 */
@@ -36,8 +43,10 @@ function create_across_connector (container,proto_conn,connectors,children_by_id
 }
 
 function create_up_connector (container,proto_conn,connectors,children_by_id) {/* line 35 */
+
     let  connector =  new Connector ();                /* line 36 */;
     connector.direction =  "up";                       /* line 37 */
+
     let source_component =  children_by_id [(( proto_conn [ "source"]) [ "id"])];/* line 38 */
     if ( source_component ==  null) {                  /* line 39 */
       load_error ( ( "internal error: .Up connection source not ok ".toString ()+ ( proto_conn [ "source"]) [ "name"].toString ()) )/* line 40 */
@@ -50,6 +59,7 @@ function create_up_connector (container,proto_conn,connectors,children_by_id) {/
 }
 
 function create_through_connector (container,proto_conn,connectors,children_by_id) {/* line 48 */
+
     let  connector =  new Connector ();                /* line 49 */;
     connector.direction =  "through";                  /* line 50 */
     connector.sender = mkSender ( container.name, container, proto_conn [ "source_port"])/* line 51 */;
@@ -58,20 +68,27 @@ function create_through_connector (container,proto_conn,connectors,children_by_i
 }
                                                        /* line 56 */
 function container_instantiator (reg,owner,container_name,desc,arg) {/* line 57 *//* line 58 */
+
     let container = make_container ( container_name, owner)/* line 59 */;
+
     let children = [];                                 /* line 60 */
+
     let children_by_id = {};
     /*  not strictly necessary, but, we can remove 1 runtime lookup by "compiling it out“ here *//* line 61 */
     /*  collect children */                            /* line 62 */
     for (let child_desc of  desc [ "children"]) {      /* line 63 */
+
       let child_instance = get_component_instance ( reg, child_desc [ "name"], container)/* line 64 */;
       children.push ( child_instance)                  /* line 65 */
+
       let id =  child_desc [ "id"];                    /* line 66 */
       children_by_id [id] =  child_instance;           /* line 67 *//* line 68 *//* line 69 */
     }
     container.children =  children;                    /* line 70 *//* line 71 */
+
     let connectors = [];                               /* line 72 */
     for (let proto_conn of  desc [ "connections"]) {   /* line 73 */
+
       let  connector =  new Connector ();              /* line 74 */;
       if ( proto_conn [ "dir"] ==  enumDown) {         /* line 75 */
         connectors.push (create_down_connector ( container, proto_conn, connectors, children_by_id)) /* line 76 */
@@ -119,18 +136,22 @@ function destroy_container (eh) {                      /* line 108 *//* line 109
 
 /*  Checks if two senders match, by pointer equality and port name matching. *//* line 111 */
 function sender_eq (s1,s2) {                           /* line 112 */
+
     let same_components = ( s1.component ==  s2.component);/* line 113 */
+
     let same_ports = ( s1.port ==  s2.port);           /* line 114 */
     return (( same_components) && ( same_ports));      /* line 115 *//* line 116 *//* line 117 */
 }
 
 /*  Delivers the given mevent to the receiver of this connector. *//* line 118 *//* line 119 */
 function deposit (parent,conn,mevent) {                /* line 120 */
+
     let new_mevent = make_mevent ( conn.receiver.port, mevent.payload)/* line 121 */;
     push_mevent ( parent, conn.receiver.component, conn.receiver.queue, new_mevent)/* line 122 *//* line 123 *//* line 124 */
 }
 
 function force_tick (parent,eh) {                      /* line 125 */
+
     let tick_mev = make_mevent ( ".",new_datum_bang ())/* line 126 */;
     push_mevent ( parent, eh, eh.inq, tick_mev)        /* line 127 */
     return  tick_mev;                                  /* line 128 *//* line 129 *//* line 130 */
@@ -166,6 +187,7 @@ function step_children (container,causingMevent) {     /* line 154 */
       /*  child = container represents self, skip it *//* line 159 */
       if (((! (is_self ( child, container))))) {       /* line 160 */
         if (((! ((0=== child.inq.length))))) {         /* line 161 */
+
           let mev =  child.inq.shift ()                /* line 162 */;
           step_child_once ( child, mev)                /* line 163 *//* line 164 */
           destroy_mevent ( mev)                        /* line 165 */
@@ -174,6 +196,7 @@ function step_children (container,causingMevent) {     /* line 154 */
           if ( child.state ==  "idle") {               /* line 167 *//* line 168 */
           }
           else {                                       /* line 169 */
+
             let mev = force_tick ( container, child)   /* line 170 */;
             step_child_once ( child, mev)              /* line 171 */
             destroy_mevent ( mev)                      /* line 172 *//* line 173 */
@@ -190,6 +213,7 @@ function step_children (container,causingMevent) {     /* line 154 */
         container.state =  "active";                   /* line 183 *//* line 184 */
       }                                                /* line 185 */
       while (((! ((0=== child.outq.length))))) {       /* line 186 */
+
         let mev =  child.outq.shift ()                 /* line 187 */;
         route ( container, child, mev)                 /* line 188 */
         destroy_mevent ( mev)                          /* line 189 *//* line 190 */
@@ -211,8 +235,10 @@ function is_tick (mev) {                               /* line 200 */
 /*  Routes a single mevent to all matching destinations, according to *//* line 204 */
 /*  the container's connection network. */             /* line 205 *//* line 206 */
 function route (container,from_component,mevent) {     /* line 207 */
+
     let  was_sent =  false;
     /*  for checking that output went somewhere (at least during bootstrap) *//* line 208 */
+
     let  fromname =  "";                               /* line 209 *//* line 210 */
     ticktime =  ticktime+ 1;                           /* line 211 */
     if (is_tick ( mevent)) {                           /* line 212 */
@@ -225,6 +251,7 @@ function route (container,from_component,mevent) {     /* line 207 */
       if (((! (is_self ( from_component, container))))) {/* line 217 */
         fromname =  from_component.name;               /* line 218 *//* line 219 */
       }
+
       let from_sender = mkSender ( fromname, from_component, mevent.port)/* line 220 */;/* line 221 */
       for (let connector of  container.connections) {  /* line 222 */
         if (sender_eq ( from_sender, connector.sender)) {/* line 223 */
@@ -254,6 +281,7 @@ function child_is_ready (eh) {                         /* line 243 */
 /*  Creates a component that acts as a container. It is the same as a `Eh` instance *//* line 248 */
 /*  whose handler function is `container_handler`. */  /* line 249 */
 function make_container (name,owner) {                 /* line 250 */
+
     let  eh =  new Eh ();                              /* line 251 */;
     eh.name =  name;                                   /* line 252 */
     eh.owner =  owner;                                 /* line 253 */
@@ -268,15 +296,18 @@ function make_container (name,owner) {                 /* line 250 */
 /*  Sends a mevent on the given `port` with `data`, placing it on the output *//* line 262 */
 /*  of the given component. */                         /* line 263 *//* line 264 */
 function send (eh,port,obj,causingMevent) {            /* line 265 */
+
     let  d =  new Datum ();                            /* line 266 */;
     d.v =  obj;                                        /* line 267 */
     d.clone =  function () {return obj_clone ( d)      /* line 268 */;};
     d.reclaim =  null;                                 /* line 269 */
+
     let mev = make_mevent ( port, d)                   /* line 270 */;
     put_output ( eh, mev)                              /* line 271 *//* line 272 *//* line 273 */
 }
 
 function forward (eh,port,mev) {                       /* line 274 */
+
     let fwdmev = make_mevent ( port, mev.payload)      /* line 275 */;
     put_output ( eh, fwdmev)                           /* line 276 *//* line 277 *//* line 278 */
 }

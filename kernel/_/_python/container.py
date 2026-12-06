@@ -1,10 +1,14 @@
 def create_down_connector (container,proto_conn,connectors,children_by_id):#line 1
     # JSON: {;dir': 0, 'source': {'name': '', 'id': 0}, 'source_port': '', 'target': {'name': 'Echo', 'id': 12}, 'target_port': ''},#line 2
+
     connector =  Connector ()                          #line 3
     connector.direction =  "down"                      #line 4
     connector.sender = mkSender ( container.name, container, proto_conn [ "source_port"])#line 5
+
     target_proto =  proto_conn [ "target"]             #line 6
+
     id_proto =  target_proto [ "id"]                   #line 7
+
     target_component =  children_by_id [id_proto]      #line 8
     if ( target_component ==  None):                   #line 9
         load_error ( str( "internal error: .Down connection target internal error ") + ( proto_conn [ "target"]) [ "name"] )#line 10
@@ -13,9 +17,12 @@ def create_down_connector (container,proto_conn,connectors,children_by_id):#line
     return  connector                                  #line 14#line 15#line 16
 
 def create_across_connector (container,proto_conn,connectors,children_by_id):#line 17
+
     connector =  Connector ()                          #line 18
     connector.direction =  "across"                    #line 19
+
     source_component =  children_by_id [(( proto_conn [ "source"]) [ "id"])]#line 20
+
     target_component =  children_by_id [(( proto_conn [ "target"]) [ "id"])]#line 21
     if  source_component ==  None:                     #line 22
         load_error ( str( "internal error: .Across connection source not ok ") + ( proto_conn [ "source"]) [ "name"] )#line 23
@@ -28,8 +35,10 @@ def create_across_connector (container,proto_conn,connectors,children_by_id):#li
     return  connector                                  #line 32#line 33#line 34
 
 def create_up_connector (container,proto_conn,connectors,children_by_id):#line 35
+
     connector =  Connector ()                          #line 36
     connector.direction =  "up"                        #line 37
+
     source_component =  children_by_id [(( proto_conn [ "source"]) [ "id"])]#line 38
     if  source_component ==  None:                     #line 39
         load_error ( str( "internal error: .Up connection source not ok ") + ( proto_conn [ "source"]) [ "name"] )#line 40
@@ -39,6 +48,7 @@ def create_up_connector (container,proto_conn,connectors,children_by_id):#line 3
     return  connector                                  #line 45#line 46#line 47
 
 def create_through_connector (container,proto_conn,connectors,children_by_id):#line 48
+
     connector =  Connector ()                          #line 49
     connector.direction =  "through"                   #line 50
     connector.sender = mkSender ( container.name, container, proto_conn [ "source_port"])#line 51
@@ -47,19 +57,26 @@ def create_through_connector (container,proto_conn,connectors,children_by_id):#l
                                                        #line 56
 def container_instantiator (reg,owner,container_name,desc,arg):#line 57
     global enumDown, enumUp, enumAcross, enumThrough   #line 58
+
     container = make_container ( container_name, owner)#line 59
+
     children = []                                      #line 60
+
     children_by_id = {}
     # not strictly necessary, but, we can remove 1 runtime lookup by "compiling it out“ here#line 61
     # collect children                                 #line 62
     for child_desc in  desc [ "children"]:             #line 63
+
         child_instance = get_component_instance ( reg, child_desc [ "name"], container)#line 64
         children.append ( child_instance)              #line 65
+
         id =  child_desc [ "id"]                       #line 66
         children_by_id [id] =  child_instance          #line 67#line 68#line 69
     container.children =  children                     #line 70#line 71
+
     connectors = []                                    #line 72
     for proto_conn in  desc [ "connections"]:          #line 73
+
         connector =  Connector ()                      #line 74
         if  proto_conn [ "dir"] ==  enumDown:          #line 75
             connectors.append (create_down_connector ( container, proto_conn, connectors, children_by_id)) #line 76
@@ -97,16 +114,20 @@ def destroy_container (eh):                            #line 108
 
 # Checks if two senders match, by pointer equality and port name matching.#line 111
 def sender_eq (s1,s2):                                 #line 112
+
     same_components = ( s1.component ==  s2.component) #line 113
+
     same_ports = ( s1.port ==  s2.port)                #line 114
     return  same_components and  same_ports            #line 115#line 116#line 117
 
 # Delivers the given mevent to the receiver of this connector.#line 118#line 119
 def deposit (parent,conn,mevent):                      #line 120
+
     new_mevent = make_mevent ( conn.receiver.port, mevent.payload)#line 121
     push_mevent ( parent, conn.receiver.component, conn.receiver.queue, new_mevent)#line 122#line 123#line 124
 
 def force_tick (parent,eh):                            #line 125
+
     tick_mev = make_mevent ( ".",new_datum_bang ())    #line 126
     push_mevent ( parent, eh, eh.inq, tick_mev)        #line 127
     return  tick_mev                                   #line 128#line 129#line 130
@@ -135,6 +156,7 @@ def step_children (container,causingMevent):           #line 154
         # child = container represents self, skip it   #line 159
         if (not (is_self ( child, container))):        #line 160
             if (not ((0==len( child.inq)))):           #line 161
+
                 mev =  child.inq.popleft ()            #line 162
                 step_child_once ( child, mev)          #line 163#line 164
                 destroy_mevent ( mev)                  #line 165
@@ -142,6 +164,7 @@ def step_children (container,causingMevent):           #line 154
                 if  child.state ==  "idle":            #line 167
                     pass                               #line 168
                 else:                                  #line 169
+
                     mev = force_tick ( container, child)#line 170
                     step_child_once ( child, mev)      #line 171
                     destroy_mevent ( mev)              #line 172#line 173#line 174#line 175#line 176
@@ -153,6 +176,7 @@ def step_children (container,causingMevent):           #line 154
             # if child remains active, then the container must remain active and must propagate “ticks“ to child#line 182
             container.state =  "active"                #line 183#line 184#line 185
         while (not ((0==len( child.outq)))):           #line 186
+
             mev =  child.outq.popleft ()               #line 187
             route ( container, child, mev)             #line 188
             destroy_mevent ( mev)                      #line 189#line 190#line 191#line 192#line 193
@@ -168,8 +192,10 @@ def is_tick (mev):                                     #line 200
 # Routes a single mevent to all matching destinations, according to#line 204
 # the container's connection network.                  #line 205#line 206
 def route (container,from_component,mevent):           #line 207
+
     was_sent =  False
     # for checking that output went somewhere (at least during bootstrap)#line 208
+
     fromname =  ""                                     #line 209
     global ticktime                                    #line 210
     ticktime =  ticktime+ 1                            #line 211
@@ -180,6 +206,7 @@ def route (container,from_component,mevent):           #line 207
     else:                                              #line 216
         if (not (is_self ( from_component, container))):#line 217
             fromname =  from_component.name            #line 218#line 219
+
         from_sender = mkSender ( fromname, from_component, mevent.port)#line 220#line 221
         for connector in  container.connections:       #line 222
             if sender_eq ( from_sender, connector.sender):#line 223
@@ -200,6 +227,7 @@ def child_is_ready (eh):                               #line 243
 # Creates a component that acts as a container. It is the same as a `Eh` instance#line 248
 # whose handler function is `container_handler`.       #line 249
 def make_container (name,owner):                       #line 250
+
     eh =  Eh ()                                        #line 251
     eh.name =  name                                    #line 252
     eh.owner =  owner                                  #line 253
@@ -213,14 +241,17 @@ def make_container (name,owner):                       #line 250
 # Sends a mevent on the given `port` with `data`, placing it on the output#line 262
 # of the given component.                              #line 263#line 264
 def send (eh,port,obj,causingMevent):                  #line 265
+
     d =  Datum ()                                      #line 266
     d.v =  obj                                         #line 267
     d.clone =  lambda : obj_clone ( d)                 #line 268
     d.reclaim =  None                                  #line 269
+
     mev = make_mevent ( port, d)                       #line 270
     put_output ( eh, mev)                              #line 271#line 272#line 273
 
 def forward (eh,port,mev):                             #line 274
+
     fwdmev = make_mevent ( port, mev.payload)          #line 275
     put_output ( eh, fwdmev)                           #line 276#line 277#line 278
 

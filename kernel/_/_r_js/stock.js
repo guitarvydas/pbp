@@ -3,6 +3,7 @@ function clone_string (s) {                            /* line 1 */
 }
                                                        /* line 5 */
 function trash_instantiate (reg,owner,name,template_data,arg) {/* line 6 */
+
     let name_with_id = gensymbol ( "trash")            /* line 7 */;
     return make_leaf ( name_with_id, owner, null, "", trash_handler, null)/* line 8 */;/* line 9 *//* line 10 */
 }
@@ -32,16 +33,20 @@ function reclaim_Buffers_from_heap (inst) {            /* line 26 *//* line 27 *
 }
 
 function deracer_reset_handler (eh) {                  /* line 30 */
+
     let  inst =  eh.instance_data;                     /* line 31 */
     inst.state =  "idle";                              /* line 32 */
     inst.buffer =  new TwoMevents ();                  /* line 33 */;/* line 34 *//* line 35 */
 }
 
 function deracer_instantiate (reg,owner,name,template_data,arg) {/* line 36 */
+
     let name_with_id = gensymbol ( "deracer")          /* line 37 */;
+
     let  inst =  new Deracer_Instance_Data ();         /* line 38 */;
     inst.state =  "idle";                              /* line 39 */
     inst.buffer =  new TwoMevents ();                  /* line 40 */;
+
     let eh = make_leaf ( name_with_id, owner, inst, "", deracer_handler, deracer_reset_handler)/* line 41 */;
     return  eh;                                        /* line 42 *//* line 43 *//* line 44 */
 }
@@ -53,6 +58,7 @@ function send_firstmev_then_secondmev (eh,inst) {      /* line 45 */
 }
 
 function deracer_handler (eh,mev) {                    /* line 51 */
+
     let  inst =  eh.instance_data;                     /* line 52 */
     if ( inst.state ==  "idle") {                      /* line 53 */
       if ( "1" ==  mev.port) {                         /* line 54 */
@@ -93,11 +99,13 @@ function deracer_handler (eh,mev) {                    /* line 51 */
 }
 
 function low_level_read_text_file_instantiate (reg,owner,name,template_data,arg) {/* line 84 */
+
     let name_with_id = gensymbol ( "Low Level Read Text File")/* line 85 */;
     return make_leaf ( name_with_id, owner, null, "", low_level_read_text_file_handler, null)/* line 86 */;/* line 87 *//* line 88 */
 }
 
 function low_level_read_text_file_handler (eh,mev) {   /* line 89 */
+
     let fname =  mev.payload.v;                        /* line 90 */
 
     if (fname == "0") {
@@ -114,6 +122,7 @@ function low_level_read_text_file_handler (eh,mev) {   /* line 89 */
 }
 
 function ensure_string_datum_instantiate (reg,owner,name,template_data,arg) {/* line 94 */
+
     let name_with_id = gensymbol ( "Ensure String Datum")/* line 95 */;
     return make_leaf ( name_with_id, owner, null, "", ensure_string_datum_handler, null)/* line 96 */;/* line 97 *//* line 98 */
 }
@@ -123,6 +132,7 @@ function ensure_string_datum_handler (eh,mev) {        /* line 99 */
       forward ( eh, "", mev)                           /* line 101 */
     }
     else {                                             /* line 102 */
+
       let emev =  ( "*** ensure: type error (expected a string payload) but got ".toString ()+  mev.payload.toString ()) /* line 103 */;
       send ( eh, "✗", emev, mev)                       /* line 104 *//* line 105 */
     }                                                  /* line 106 *//* line 107 */
@@ -141,18 +151,23 @@ function syncfilewrite_reset_handler (eh) {            /* line 112 */
 
 /*  temp copy for bootstrap, sends "done“ (error during bootstrap if not wired) *//* line 116 */
 function syncfilewrite_instantiate (reg,owner,name,template_data,arg) {/* line 117 */
+
     let name_with_id = gensymbol ( "syncfilewrite")    /* line 118 */;
+
     let inst =  new Syncfilewrite_Data ();             /* line 119 */;
     return make_leaf ( name_with_id, owner, inst, "", syncfilewrite_handler, syncfilewrite_reset_handler)/* line 120 */;/* line 121 *//* line 122 */
 }
 
 function syncfilewrite_handler (eh,mev) {              /* line 123 */
+
     let  inst =  eh.instance_data;                     /* line 124 */
     if ( "filename" ==  mev.port) {                    /* line 125 */
       inst.filename =  mev.payload.v;                  /* line 126 */
     }
     else if ( "input" ==  mev.port) {                  /* line 127 */
+
       let contents =  mev.payload.v;                   /* line 128 */
+
       let  f = open ( inst.filename, "w")              /* line 129 */;
       if ( f!= null) {                                 /* line 130 */
         f.write ( mev.payload.v)                       /* line 131 */
@@ -174,18 +189,22 @@ class StringConcat_Instance_Data {
 }
                                                        /* line 144 */
 function stringconcat_reset_handler (eh) {             /* line 145 */
+
     let  inst =  eh.instance_data;                     /* line 146 */
     inst.buffer1 =  null;                              /* line 147 */
     inst.buffer2 =  null;                              /* line 148 *//* line 149 *//* line 150 */
 }
 
 function stringconcat_instantiate (reg,owner,name,template_data,arg) {/* line 151 */
+
     let name_with_id = gensymbol ( "stringconcat")     /* line 152 */;
+
     let instp =  new StringConcat_Instance_Data ();    /* line 153 */;
     return make_leaf ( name_with_id, owner, instp, "", stringconcat_handler, stringconcat_reset_handler)/* line 154 */;/* line 155 *//* line 156 */
 }
 
 function stringconcat_handler (eh,mev) {               /* line 157 */
+
     let  inst =  eh.instance_data;                     /* line 158 */
     if ( "1" ==  mev.port) {                           /* line 159 */
       inst.buffer1 = clone_string ( mev.payload.v)     /* line 160 */;
@@ -206,6 +225,7 @@ function stringconcat_handler (eh,mev) {               /* line 157 */
 
 function maybe_stringconcat (eh,inst,mev) {            /* line 173 */
     if ((( inst.buffer1!= null) && ( inst.buffer2!= null))) {/* line 174 */
+
       let  concatenated_string =  "";                  /* line 175 */
       if ( 0 == ( inst.buffer1.length)) {              /* line 176 */
         concatenated_string =  inst.buffer2;           /* line 177 */
@@ -224,7 +244,9 @@ function maybe_stringconcat (eh,inst,mev) {            /* line 173 */
 
 /*  */                                                 /* line 189 *//* line 190 */
 function string_constant_instantiate (reg,owner,name,template_data,arg) {/* line 191 *//* line 192 */
+
     let name_with_id = gensymbol ( "strconst")         /* line 193 */;
+
     let  s =  template_data;                           /* line 194 */
     if ( projectRoot!= "") {                           /* line 195 */
       s =  s.replaceAll ( "_00_",  projectRoot)        /* line 196 */;/* line 197 */
@@ -233,11 +255,13 @@ function string_constant_instantiate (reg,owner,name,template_data,arg) {/* line
 }
 
 function string_constant_handler (eh,mev) {            /* line 201 */
+
     let s =  eh.instance_data;                         /* line 202 */
     send ( eh, "", s, mev)                             /* line 203 *//* line 204 *//* line 205 */
 }
 
 function fakepipename_instantiate (reg,owner,name,template_data,arg) {/* line 206 */
+
     let instance_name = gensymbol ( "fakepipe")        /* line 207 */;
     return make_leaf ( instance_name, owner, null, "", fakepipename_handler, null)/* line 208 */;/* line 209 *//* line 210 */
 }
@@ -257,18 +281,23 @@ class Switch1star_Instance_Data {
 }
                                                        /* line 223 */
 function switch1star_reset_handler (eh) {              /* line 224 */
+
     let  inst =  eh.instance_data;                     /* line 225 */
     inst =  new Switch1star_Instance_Data ();          /* line 226 */;/* line 227 *//* line 228 */
 }
 
 function switch1star_instantiate (reg,owner,name,template_data,arg) {/* line 229 */
+
     let name_with_id = gensymbol ( "switch1*")         /* line 230 */;
+
     let instp =  new Switch1star_Instance_Data ();     /* line 231 */;
     return make_leaf ( name_with_id, owner, instp, "", switch1star_handler, switch1star_reset_handler)/* line 232 */;/* line 233 *//* line 234 */
 }
 
 function switch1star_handler (eh,mev) {                /* line 235 */
+
     let  inst =  eh.instance_data;                     /* line 236 */
+
     let whichOutput =  inst.state;                     /* line 237 */
     if ( "" ==  mev.port) {                            /* line 238 */
       if ( "1" ==  whichOutput) {                      /* line 239 */
@@ -302,12 +331,15 @@ function strcatstar_reset_handler (eh) {               /* line 258 */
 }
 
 function strcatstar_instantiate (reg,owner,name,template_data,arg) {/* line 262 */
+
     let name_with_id = gensymbol ( "String Concat *")  /* line 263 */;
+
     let instp =  new StringAccumulator ();             /* line 264 */;
     return make_leaf ( name_with_id, owner, instp, "", strcatstar_handler, strcatstar_reset_handler)/* line 265 */;/* line 266 *//* line 267 */
 }
 
 function strcatstar_handler (eh,mev) {                 /* line 268 */
+
     let  accum =  eh.instance_data;                    /* line 269 */
     if ( "" ==  mev.port) {                            /* line 270 */
       accum.s =  ( accum.s.toString ()+  mev.payload.v.toString ()) /* line 271 */;
@@ -321,14 +353,19 @@ function strcatstar_handler (eh,mev) {                 /* line 268 */
 }
 
 function stop_instantiate (reg,owner,name,template_data,arg) {/* line 279 */
+
     let name_with_id = gensymbol ( "Stop")             /* line 280 */;
+
     let inst =  null;                                  /* line 281 */
     return make_leaf ( name_with_id, owner, inst, "", stop_handler, null)/* line 282 */;/* line 283 *//* line 284 */
 }
 
 function stop_handler (eh,mev) {                       /* line 285 */
+
     let  inst =  eh.instance_data;                     /* line 286 */
+
     let  parent =  eh.owner;                           /* line 287 */
+
     let  s =  ( "   !!! stopping: '".toString ()+  ( parent.name.toString ()+  "'".toString ()) .toString ()) /* line 288 */;
     console.error ( s);                                /* line 289 */
                                                        /* line 290 */

@@ -4,6 +4,7 @@
   )                                                         #|line 5|#
 (defun trash_instantiate (&optional  reg  owner  name  template_data  arg)
   (declare (ignorable  reg  owner  name  template_data  arg)) #|line 6|#
+
   (let ((name_with_id (funcall (quote gensymbol)   "trash"  #|line 7|#)))
     (declare (ignorable name_with_id))
     (return-from ⟪functionName⟫ (funcall (quote make_leaf)   name_with_id  owner  nil  ""  #'trash_handler  nil  #|line 8|#))) #|line 9|#
@@ -31,6 +32,7 @@
   )
 (defun deracer_reset_handler (&optional  eh)
   (declare (ignorable  eh))                                 #|line 30|#
+
   (let (( inst (slot-value  eh 'instance_data)))
     (declare (ignorable  inst))                             #|line 31|#
     (setf (slot-value  inst 'state)  "idle")                #|line 32|#
@@ -38,12 +40,15 @@
   )
 (defun deracer_instantiate (&optional  reg  owner  name  template_data  arg)
   (declare (ignorable  reg  owner  name  template_data  arg)) #|line 36|#
+
   (let ((name_with_id (funcall (quote gensymbol)   "deracer"  #|line 37|#)))
     (declare (ignorable name_with_id))
+
     (let (( inst  (make-instance 'Deracer_Instance_Data)    #|line 38|#))
       (declare (ignorable  inst))
       (setf (slot-value  inst 'state)  "idle")              #|line 39|#
       (setf (slot-value  inst 'buffer)  (make-instance 'TwoMevents) #|line 40|#)
+
       (let ((eh (funcall (quote make_leaf)   name_with_id  owner  inst  ""  #'deracer_handler  #'deracer_reset_handler  #|line 41|#)))
         (declare (ignorable eh))
         (return-from ⟪functionName⟫  eh)                    #|line 42|#))) #|line 43|#
@@ -56,6 +61,7 @@
   )
 (defun deracer_handler (&optional  eh  mev)
   (declare (ignorable  eh  mev))                            #|line 51|#
+
   (let (( inst (slot-value  eh 'instance_data)))
     (declare (ignorable  inst))                             #|line 52|#
     (cond
@@ -101,12 +107,14 @@
   )
 (defun low_level_read_text_file_instantiate (&optional  reg  owner  name  template_data  arg)
   (declare (ignorable  reg  owner  name  template_data  arg)) #|line 84|#
+
   (let ((name_with_id (funcall (quote gensymbol)   "Low Level Read Text File"  #|line 85|#)))
     (declare (ignorable name_with_id))
     (return-from ⟪functionName⟫ (funcall (quote make_leaf)   name_with_id  owner  nil  ""  #'low_level_read_text_file_handler  nil  #|line 86|#))) #|line 87|#
   )
 (defun low_level_read_text_file_handler (&optional  eh  mev)
   (declare (ignorable  eh  mev))                            #|line 89|#
+
   (let ((fname (slot-value (slot-value  mev 'payload) 'v)))
     (declare (ignorable fname))                             #|line 90|#
 
@@ -121,6 +129,7 @@
   )
 (defun ensure_string_datum_instantiate (&optional  reg  owner  name  template_data  arg)
   (declare (ignorable  reg  owner  name  template_data  arg)) #|line 94|#
+
   (let ((name_with_id (funcall (quote gensymbol)   "Ensure String Datum"  #|line 95|#)))
     (declare (ignorable name_with_id))
     (return-from ⟪functionName⟫ (funcall (quote make_leaf)   name_with_id  owner  nil  ""  #'ensure_string_datum_handler  nil  #|line 96|#))) #|line 97|#
@@ -132,6 +141,7 @@
       (funcall (quote forward)   eh  ""  mev                #|line 101|#)
       )
     (t                                                      #|line 102|#
+
       (let ((emev  (concatenate 'string  "*** ensure: type error (expected a string payload) but got " (slot-value  mev 'payload)) #|line 103|#))
         (declare (ignorable emev))
         (funcall (quote send)   eh  "✗"  emev  mev          #|line 104|#)) #|line 105|#
@@ -148,14 +158,17 @@
   ) #|  temp copy for bootstrap, sends "done“ (error during bootstrap if not wired) |# #|line 116|#
 (defun syncfilewrite_instantiate (&optional  reg  owner  name  template_data  arg)
   (declare (ignorable  reg  owner  name  template_data  arg)) #|line 117|#
+
   (let ((name_with_id (funcall (quote gensymbol)   "syncfilewrite"  #|line 118|#)))
     (declare (ignorable name_with_id))
+
     (let ((inst  (make-instance 'Syncfilewrite_Data)        #|line 119|#))
       (declare (ignorable inst))
       (return-from ⟪functionName⟫ (funcall (quote make_leaf)   name_with_id  owner  inst  ""  #'syncfilewrite_handler  #'syncfilewrite_reset_handler  #|line 120|#)))) #|line 121|#
   )
 (defun syncfilewrite_handler (&optional  eh  mev)
   (declare (ignorable  eh  mev))                            #|line 123|#
+
   (let (( inst (slot-value  eh 'instance_data)))
     (declare (ignorable  inst))                             #|line 124|#
     (cond
@@ -163,8 +176,10 @@
         (setf (slot-value  inst 'filename) (slot-value (slot-value  mev 'payload) 'v)) #|line 126|#
         )
       (( equal    "input" (slot-value  mev 'port))          #|line 127|#
+
         (let ((contents (slot-value (slot-value  mev 'payload) 'v)))
           (declare (ignorable contents))                    #|line 128|#
+
           (let (( f (funcall (quote open)  (slot-value  inst 'filename)  "w"  #|line 129|#)))
             (declare (ignorable  f))
             (cond
@@ -186,6 +201,7 @@
                                                             #|line 144|#
 (defun stringconcat_reset_handler (&optional  eh)
   (declare (ignorable  eh))                                 #|line 145|#
+
   (let (( inst (slot-value  eh 'instance_data)))
     (declare (ignorable  inst))                             #|line 146|#
     (setf (slot-value  inst 'buffer1)  nil)                 #|line 147|#
@@ -193,14 +209,17 @@
   )
 (defun stringconcat_instantiate (&optional  reg  owner  name  template_data  arg)
   (declare (ignorable  reg  owner  name  template_data  arg)) #|line 151|#
+
   (let ((name_with_id (funcall (quote gensymbol)   "stringconcat"  #|line 152|#)))
     (declare (ignorable name_with_id))
+
     (let ((instp  (make-instance 'StringConcat_Instance_Data) #|line 153|#))
       (declare (ignorable instp))
       (return-from ⟪functionName⟫ (funcall (quote make_leaf)   name_with_id  owner  instp  ""  #'stringconcat_handler  #'stringconcat_reset_handler  #|line 154|#)))) #|line 155|#
   )
 (defun stringconcat_handler (&optional  eh  mev)
   (declare (ignorable  eh  mev))                            #|line 157|#
+
   (let (( inst (slot-value  eh 'instance_data)))
     (declare (ignorable  inst))                             #|line 158|#
     (cond
@@ -224,6 +243,7 @@
   (declare (ignorable  eh  inst  mev))                      #|line 173|#
   (cond
     (( and  (not (equal  (slot-value  inst 'buffer1)  nil)) (not (equal  (slot-value  inst 'buffer2)  nil))) #|line 174|#
+
       (let (( concatenated_string  ""))
         (declare (ignorable  concatenated_string))          #|line 175|#
         (cond
@@ -243,8 +263,10 @@
   ) #|  |#                                                  #|line 189|# #|line 190|#
 (defun string_constant_instantiate (&optional  reg  owner  name  template_data  arg)
   (declare (ignorable  reg  owner  name  template_data  arg)) #|line 191|# #|line 192|#
+
   (let ((name_with_id (funcall (quote gensymbol)   "strconst"  #|line 193|#)))
     (declare (ignorable name_with_id))
+
     (let (( s  template_data))
       (declare (ignorable  s))                              #|line 194|#
       (cond
@@ -255,12 +277,14 @@
   )
 (defun string_constant_handler (&optional  eh  mev)
   (declare (ignorable  eh  mev))                            #|line 201|#
+
   (let ((s (slot-value  eh 'instance_data)))
     (declare (ignorable s))                                 #|line 202|#
     (funcall (quote send)   eh  ""  s  mev                  #|line 203|#)) #|line 204|#
   )
 (defun fakepipename_instantiate (&optional  reg  owner  name  template_data  arg)
   (declare (ignorable  reg  owner  name  template_data  arg)) #|line 206|#
+
   (let ((instance_name (funcall (quote gensymbol)   "fakepipe"  #|line 207|#)))
     (declare (ignorable instance_name))
     (return-from ⟪functionName⟫ (funcall (quote make_leaf)   instance_name  owner  nil  ""  #'fakepipename_handler  nil  #|line 208|#))) #|line 209|#
@@ -279,22 +303,27 @@
                                                             #|line 223|#
 (defun switch1star_reset_handler (&optional  eh)
   (declare (ignorable  eh))                                 #|line 224|#
+
   (let (( inst (slot-value  eh 'instance_data)))
     (declare (ignorable  inst))                             #|line 225|#
     (setf  inst  (make-instance 'Switch1star_Instance_Data) #|line 226|#)) #|line 227|#
   )
 (defun switch1star_instantiate (&optional  reg  owner  name  template_data  arg)
   (declare (ignorable  reg  owner  name  template_data  arg)) #|line 229|#
+
   (let ((name_with_id (funcall (quote gensymbol)   "switch1*"  #|line 230|#)))
     (declare (ignorable name_with_id))
+
     (let ((instp  (make-instance 'Switch1star_Instance_Data) #|line 231|#))
       (declare (ignorable instp))
       (return-from ⟪functionName⟫ (funcall (quote make_leaf)   name_with_id  owner  instp  ""  #'switch1star_handler  #'switch1star_reset_handler  #|line 232|#)))) #|line 233|#
   )
 (defun switch1star_handler (&optional  eh  mev)
   (declare (ignorable  eh  mev))                            #|line 235|#
+
   (let (( inst (slot-value  eh 'instance_data)))
     (declare (ignorable  inst))                             #|line 236|#
+
     (let ((whichOutput (slot-value  inst 'state)))
       (declare (ignorable whichOutput))                     #|line 237|#
       (cond
@@ -329,14 +358,17 @@
   )
 (defun strcatstar_instantiate (&optional  reg  owner  name  template_data  arg)
   (declare (ignorable  reg  owner  name  template_data  arg)) #|line 262|#
+
   (let ((name_with_id (funcall (quote gensymbol)   "String Concat *"  #|line 263|#)))
     (declare (ignorable name_with_id))
+
     (let ((instp  (make-instance 'StringAccumulator)        #|line 264|#))
       (declare (ignorable instp))
       (return-from ⟪functionName⟫ (funcall (quote make_leaf)   name_with_id  owner  instp  ""  #'strcatstar_handler  #'strcatstar_reset_handler  #|line 265|#)))) #|line 266|#
   )
 (defun strcatstar_handler (&optional  eh  mev)
   (declare (ignorable  eh  mev))                            #|line 268|#
+
   (let (( accum (slot-value  eh 'instance_data)))
     (declare (ignorable  accum))                            #|line 269|#
     (cond
@@ -352,18 +384,23 @@
   )
 (defun stop_instantiate (&optional  reg  owner  name  template_data  arg)
   (declare (ignorable  reg  owner  name  template_data  arg)) #|line 279|#
+
   (let ((name_with_id (funcall (quote gensymbol)   "Stop"   #|line 280|#)))
     (declare (ignorable name_with_id))
+
     (let ((inst  nil))
       (declare (ignorable inst))                            #|line 281|#
       (return-from ⟪functionName⟫ (funcall (quote make_leaf)   name_with_id  owner  inst  ""  #'stop_handler  nil  #|line 282|#)))) #|line 283|#
   )
 (defun stop_handler (&optional  eh  mev)
   (declare (ignorable  eh  mev))                            #|line 285|#
+
   (let (( inst (slot-value  eh 'instance_data)))
     (declare (ignorable  inst))                             #|line 286|#
+
     (let (( parent (slot-value  eh 'owner)))
       (declare (ignorable  parent))                         #|line 287|#
+
       (let (( s  (concatenate 'string  "   !!! stopping: '"  (concatenate 'string (slot-value  parent 'name)  "'")) #|line 288|#))
         (declare (ignorable  s))
         (format *error-output* "~a~%"  s)                   #|line 289|#

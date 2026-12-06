@@ -39,6 +39,7 @@ class Receiver {
 }
                                                        /* line 38 */
 function mkSender (name,component,port) {              /* line 39 */
+
     let  s =  new Sender ();                           /* line 40 */;
     s.name =  name;                                    /* line 41 */
     s.component =  component;                          /* line 42 */
@@ -47,6 +48,7 @@ function mkSender (name,component,port) {              /* line 39 */
 }
 
 function mkReceiver (name,component,port,q) {          /* line 47 */
+
     let  r =  new Receiver ();                         /* line 48 */;
     r.name =  name;                                    /* line 49 */
     r.component =  component;                          /* line 50 */

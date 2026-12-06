@@ -12,6 +12,7 @@
 (defparameter  counter  0)                                  #|line 19|# #|line 20|#
 (defun gensymbol (&optional  s)
   (declare (ignorable  s))                                  #|line 21|# #|line 22|#
+
   (let ((name_with_id  (concatenate 'string  s (funcall (quote subscripted_digit)   counter )) #|line 23|#))
     (declare (ignorable name_with_id))
     (setf  counter (+  counter  1))                         #|line 24|#

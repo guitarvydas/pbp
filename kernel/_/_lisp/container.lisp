@@ -1,14 +1,18 @@
 (defun create_down_connector (&optional  container  proto_conn  connectors  children_by_id)
   (declare (ignorable  container  proto_conn  connectors  children_by_id)) #|line 1|#
   #|  JSON: {;dir': 0, 'source': {'name': '', 'id': 0}, 'source_port': '', 'target': {'name': 'Echo', 'id': 12}, 'target_port': ''}, |# #|line 2|#
+
   (let (( connector  (make-instance 'Connector)             #|line 3|#))
     (declare (ignorable  connector))
     (setf (slot-value  connector 'direction)  "down")       #|line 4|#
     (setf (slot-value  connector 'sender) (funcall (quote mkSender)  (slot-value  container 'name)  container (gethash  "source_port"  proto_conn)  #|line 5|#))
+
     (let ((target_proto (gethash  "target"  proto_conn)))
       (declare (ignorable target_proto))                    #|line 6|#
+
       (let ((id_proto (gethash  "id"  target_proto)))
         (declare (ignorable id_proto))                      #|line 7|#
+
         (let ((target_component (gethash id_proto  children_by_id)))
           (declare (ignorable target_component))            #|line 8|#
           (cond
@@ -22,11 +26,14 @@
   )
 (defun create_across_connector (&optional  container  proto_conn  connectors  children_by_id)
   (declare (ignorable  container  proto_conn  connectors  children_by_id)) #|line 17|#
+
   (let (( connector  (make-instance 'Connector)             #|line 18|#))
     (declare (ignorable  connector))
     (setf (slot-value  connector 'direction)  "across")     #|line 19|#
+
     (let ((source_component (gethash (gethash  "id" (gethash  "source"  proto_conn))  children_by_id)))
       (declare (ignorable source_component))                #|line 20|#
+
       (let ((target_component (gethash (gethash  "id" (gethash  "target"  proto_conn))  children_by_id)))
         (declare (ignorable target_component))              #|line 21|#
         (cond
@@ -47,9 +54,11 @@
   )
 (defun create_up_connector (&optional  container  proto_conn  connectors  children_by_id)
   (declare (ignorable  container  proto_conn  connectors  children_by_id)) #|line 35|#
+
   (let (( connector  (make-instance 'Connector)             #|line 36|#))
     (declare (ignorable  connector))
     (setf (slot-value  connector 'direction)  "up")         #|line 37|#
+
     (let ((source_component (gethash (gethash  "id" (gethash  "source"  proto_conn))  children_by_id)))
       (declare (ignorable source_component))                #|line 38|#
       (cond
@@ -64,6 +73,7 @@
   )
 (defun create_through_connector (&optional  container  proto_conn  connectors  children_by_id)
   (declare (ignorable  container  proto_conn  connectors  children_by_id)) #|line 48|#
+
   (let (( connector  (make-instance 'Connector)             #|line 49|#))
     (declare (ignorable  connector))
     (setf (slot-value  connector 'direction)  "through")    #|line 50|#
@@ -73,10 +83,13 @@
   )                                                         #|line 56|#
 (defun container_instantiator (&optional  reg  owner  container_name  desc  arg)
   (declare (ignorable  reg  owner  container_name  desc  arg)) #|line 57|# #|line 58|#
+
   (let ((container (funcall (quote make_container)   container_name  owner  #|line 59|#)))
     (declare (ignorable container))
+
     (let ((children  nil))
       (declare (ignorable children))                        #|line 60|#
+
       (let ((children_by_id  (dict-fresh)))
         (declare (ignorable children_by_id))
         #|  not strictly necessary, but, we can remove 1 runtime lookup by "compiling it out“ here |# #|line 61|#
@@ -85,20 +98,24 @@
           do
             (progn
               child_desc                                    #|line 63|#
+
               (let ((child_instance (funcall (quote get_component_instance)   reg (gethash  "name"  child_desc)  container  #|line 64|#)))
                 (declare (ignorable child_instance))
                 (setf  children (append  children (list  child_instance))) #|line 65|#
+
                 (let ((id (gethash  "id"  child_desc)))
                   (declare (ignorable id))                  #|line 66|#
                   (setf (gethash id  children_by_id)  child_instance) #|line 67|# #|line 68|#)) #|line 69|#
               ))
         (setf (slot-value  container 'children)  children)  #|line 70|# #|line 71|#
+
         (let ((connectors  nil))
           (declare (ignorable connectors))                  #|line 72|#
           (loop for proto_conn in (gethash  "connections"  desc)
             do
               (progn
                 proto_conn                                  #|line 73|#
+
                 (let (( connector  (make-instance 'Connector) #|line 74|#))
                   (declare (ignorable  connector))
                   (cond
@@ -150,20 +167,24 @@
   ) #|  Checks if two senders match, by pointer equality and port name matching. |# #|line 111|#
 (defun sender_eq (&optional  s1  s2)
   (declare (ignorable  s1  s2))                             #|line 112|#
+
   (let ((same_components ( equal   (slot-value  s1 'component) (slot-value  s2 'component))))
     (declare (ignorable same_components))                   #|line 113|#
+
     (let ((same_ports ( equal   (slot-value  s1 'port) (slot-value  s2 'port))))
       (declare (ignorable same_ports))                      #|line 114|#
       (return-from ⟪functionName⟫ ( and   same_components  same_ports)) #|line 115|#)) #|line 116|#
   ) #|  Delivers the given mevent to the receiver of this connector. |# #|line 118|# #|line 119|#
 (defun deposit (&optional  parent  conn  mevent)
   (declare (ignorable  parent  conn  mevent))               #|line 120|#
+
   (let ((new_mevent (funcall (quote make_mevent)  (slot-value (slot-value  conn 'receiver) 'port) (slot-value  mevent 'payload)  #|line 121|#)))
     (declare (ignorable new_mevent))
     (funcall (quote push_mevent)   parent (slot-value (slot-value  conn 'receiver) 'component) (slot-value (slot-value  conn 'receiver) 'queue)  new_mevent  #|line 122|#)) #|line 123|#
   )
 (defun force_tick (&optional  parent  eh)
   (declare (ignorable  parent  eh))                         #|line 125|#
+
   (let ((tick_mev (funcall (quote make_mevent)   "." (funcall (quote new_datum_bang) )  #|line 126|#)))
     (declare (ignorable tick_mev))
     (funcall (quote push_mevent)   parent  eh (slot-value  eh 'inq)  tick_mev  #|line 127|#)
@@ -208,6 +229,7 @@
           ((not (funcall (quote is_self)   child  container )) #|line 160|#
             (cond
               ((not (empty? (slot-value  child 'inq)))      #|line 161|#
+
                 (let ((mev (dequeue (slot-value  child 'inq)) #|line 162|#))
                   (declare (ignorable mev))
                   (funcall (quote step_child_once)   child  mev  #|line 163|#) #|line 164|#
@@ -219,6 +241,7 @@
                     #| pass |#                              #|line 168|#
                     )
                   (t                                        #|line 169|#
+
                     (let ((mev (funcall (quote force_tick)   container  child  #|line 170|#)))
                       (declare (ignorable mev))
                       (funcall (quote step_child_once)   child  mev  #|line 171|#)
@@ -242,6 +265,7 @@
         (loop while (not (empty? (slot-value  child 'outq)))
           do
             (progn                                          #|line 186|#
+
               (let ((mev (dequeue (slot-value  child 'outq)) #|line 187|#))
                 (declare (ignorable mev))
                 (funcall (quote route)   container  child  mev  #|line 188|#)
@@ -263,9 +287,11 @@
   ) #|  Routes a single mevent to all matching destinations, according to |# #|line 204|# #|  the container's connection network. |# #|line 205|# #|line 206|#
 (defun route (&optional  container  from_component  mevent)
   (declare (ignorable  container  from_component  mevent))  #|line 207|#
+
   (let (( was_sent  nil))
     (declare (ignorable  was_sent))
     #|  for checking that output went somewhere (at least during bootstrap) |# #|line 208|#
+
     (let (( fromname  ""))
       (declare (ignorable  fromname))                       #|line 209|# #|line 210|#
       (setf  ticktime (+  ticktime  1))                     #|line 211|#
@@ -284,6 +310,7 @@
             ((not (funcall (quote is_self)   from_component  container )) #|line 217|#
               (setf  fromname (slot-value  from_component 'name)) #|line 218|# #|line 219|#
               ))
+
           (let ((from_sender (funcall (quote mkSender)   fromname  from_component (slot-value  mevent 'port)  #|line 220|#)))
             (declare (ignorable from_sender))               #|line 221|#
             (loop for connector in (slot-value  container 'connections)
@@ -321,6 +348,7 @@
   )                                                         #|line 247|# #|  Creates a component that acts as a container. It is the same as a `Eh` instance |# #|line 248|# #|  whose handler function is `container_handler`. |# #|line 249|#
 (defun make_container (&optional  name  owner)
   (declare (ignorable  name  owner))                        #|line 250|#
+
   (let (( eh  (make-instance 'Eh)                           #|line 251|#))
     (declare (ignorable  eh))
     (setf (slot-value  eh 'name)  name)                     #|line 252|#
@@ -334,17 +362,20 @@
   ) #|  Sends a mevent on the given `port` with `data`, placing it on the output |# #|line 262|# #|  of the given component. |# #|line 263|# #|line 264|#
 (defun send (&optional  eh  port  obj  causingMevent)
   (declare (ignorable  eh  port  obj  causingMevent))       #|line 265|#
+
   (let (( d  (make-instance 'Datum)                         #|line 266|#))
     (declare (ignorable  d))
     (setf (slot-value  d 'v)  obj)                          #|line 267|#
     (setf (slot-value  d 'clone)  #'(lambda (&optional )(funcall (quote obj_clone)   d  #|line 268|#)))
     (setf (slot-value  d 'reclaim)  nil)                    #|line 269|#
+
     (let ((mev (funcall (quote make_mevent)   port  d       #|line 270|#)))
       (declare (ignorable mev))
       (funcall (quote put_output)   eh  mev                 #|line 271|#))) #|line 272|#
   )
 (defun forward (&optional  eh  port  mev)
   (declare (ignorable  eh  port  mev))                      #|line 274|#
+
   (let ((fwdmev (funcall (quote make_mevent)   port (slot-value  mev 'payload)  #|line 275|#)))
     (declare (ignorable fwdmev))
     (funcall (quote put_output)   eh  fwdmev                #|line 276|#)) #|line 277|#

@@ -52,6 +52,7 @@ function subscripted_digit (n) {                       /* line 10 *//* line 11 *
 
 let  counter =  0;                                     /* line 19 *//* line 20 */
 function gensymbol (s) {                               /* line 21 *//* line 22 */
+
     let name_with_id =  ( s.toString ()+ subscripted_digit ( counter).toString ()) /* line 23 */;
     counter =  counter+ 1;                             /* line 24 */
     return  name_with_id;                              /* line 25 *//* line 26 *//* line 27 */
@@ -86,7 +87,9 @@ function clone_port (s) {                              /* line 19 */
 /*  Utility for making a `Mevent`. Used to safely "seed“ mevents *//* line 23 */
 /*  entering the very top of a network. */             /* line 24 */
 function make_mevent (port,datum) {                    /* line 25 */
+
     let p = clone_string ( port)                       /* line 26 */;
+
     let  m =  new Mevent ();                           /* line 27 */;
     m.port =  p;                                       /* line 28 */
     m.payload =  datum.clone ();                       /* line 29 */
@@ -95,6 +98,7 @@ function make_mevent (port,datum) {                    /* line 25 */
 
 /*  Clones a mevent. Primarily used internally for “fanning out“ a mevent to multiple destinations. *//* line 33 */
 function mevent_clone (mev) {                          /* line 34 */
+
     let  m =  new Mevent ();                           /* line 35 */;
     m.port = clone_port ( mev.port)                    /* line 36 */;
     m.payload =  mev.payload.clone ();                 /* line 37 */
@@ -171,6 +175,7 @@ class Receiver {
 }
                                                        /* line 38 */
 function mkSender (name,component,port) {              /* line 39 */
+
     let  s =  new Sender ();                           /* line 40 */;
     s.name =  name;                                    /* line 41 */
     s.component =  component;                          /* line 42 */
@@ -179,6 +184,7 @@ function mkSender (name,component,port) {              /* line 39 */
 }
 
 function mkReceiver (name,component,port,q) {          /* line 47 */
+
     let  r =  new Receiver ();                         /* line 48 */;
     r.name =  name;                                    /* line 49 */
     r.component =  component;                          /* line 50 */
@@ -204,6 +210,7 @@ class Template {
 }
                                                        /* line 10 */
 function mkTemplate (name,template_data,instantiator) {/* line 11 */
+
     let  templ =  new Template ();                     /* line 12 */;
     templ.name =  name;                                /* line 13 */
     templ.template_data =  template_data;              /* line 14 */
@@ -216,7 +223,9 @@ function mkTemplate (name,template_data,instantiator) {/* line 11 */
 /*  the form of the data structure doesn;t matter here, as long as we use lookup operators "@" in this .rt code  *//* line 22 *//* line 23 */
 /*  ... by reading the little-net from an external file  *//* line 24 */
 function lnet2internal_from_file (container_xml) {     /* line 25 */
+
     let pathname = process.env.PBPWD                   /* line 26 */;
+
     let filename =   container_xml                     /* line 27 */;
 
     let jstr = undefined;
@@ -258,6 +267,7 @@ function register_component_allow_overwriting (reg,template) {
 }
 
 function abstracted_register_component (reg,template,ok_to_overwrite) {/* line 47 */
+
     let name = mangle_name ( template.name)            /* line 48 */;
     if ((((((( reg!= null) && ( name))) in ( reg.templates))) && ((!  ok_to_overwrite)))) {/* line 49 */
       load_error ( ( "Component /".toString ()+  ( template.name.toString ()+  "/ already declared".toString ()) .toString ()) )/* line 50 */
@@ -274,21 +284,27 @@ function get_component_instance (reg,full_name,owner) {/* line 58 */
     /*  ":?<string>" is a probe part that is tagged with <string>  *//* line 60 */
     /*  ":$ <command>" is a shell-out part that sends <command> to the operating system shell  *//* line 61 */
     /*  ":<string>" else, it's just treated as a string part that produces <string> on its output  *//* line 62 */
+
     let template_name = mangle_name ( full_name)       /* line 63 */;
     if ( ":" ==   full_name[0] ) {                     /* line 64 */
+
       let instance_name = generate_instance_name ( owner, template_name)/* line 65 */;
+
       let instance = jit_instantiate ( reg, owner, instance_name, full_name)/* line 66 */;
       return  instance;                                /* line 67 */
     }
     else {                                             /* line 68 */
       if ((( template_name) in ( reg.templates))) {    /* line 69 */
+
         let template =  reg.templates [template_name]; /* line 70 */
         if (( template ==  null)) {                    /* line 71 */
           load_error ( ( "Registry Error (A): Can't find component /".toString ()+  ( template_name.toString ()+  "/".toString ()) .toString ()) )/* line 72 */
           return  null;                                /* line 73 */
         }
         else {                                         /* line 74 */
+
           let instance_name = generate_instance_name ( owner, template_name)/* line 75 */;
+
           let instance =  template.instantiator ( reg, owner, instance_name, template.template_data, "")/* line 76 */;
           return  instance;                            /* line 77 *//* line 78 */
         }
@@ -301,7 +317,9 @@ function get_component_instance (reg,full_name,owner) {/* line 58 */
 }
 
 function generate_instance_name (owner,template_name) {/* line 86 */
+
     let owner_name =  "";                              /* line 87 */
+
     let instance_name =  template_name;                /* line 88 */
     if ( null!= owner) {                               /* line 89 */
       owner_name =  owner.name;                        /* line 90 */
@@ -319,11 +337,15 @@ function mangle_name (s) {                             /* line 98 */
 }
 function create_down_connector (container,proto_conn,connectors,children_by_id) {/* line 1 */
     /*  JSON: {;dir': 0, 'source': {'name': '', 'id': 0}, 'source_port': '', 'target': {'name': 'Echo', 'id': 12}, 'target_port': ''}, *//* line 2 */
+
     let  connector =  new Connector ();                /* line 3 */;
     connector.direction =  "down";                     /* line 4 */
     connector.sender = mkSender ( container.name, container, proto_conn [ "source_port"])/* line 5 */;
+
     let target_proto =  proto_conn [ "target"];        /* line 6 */
+
     let id_proto =  target_proto [ "id"];              /* line 7 */
+
     let target_component =  children_by_id [id_proto]; /* line 8 */
     if (( target_component ==  null)) {                /* line 9 */
       load_error ( ( "internal error: .Down connection target internal error ".toString ()+ ( proto_conn [ "target"]) [ "name"].toString ()) )/* line 10 */
@@ -335,9 +357,12 @@ function create_down_connector (container,proto_conn,connectors,children_by_id) 
 }
 
 function create_across_connector (container,proto_conn,connectors,children_by_id) {/* line 17 */
+
     let  connector =  new Connector ();                /* line 18 */;
     connector.direction =  "across";                   /* line 19 */
+
     let source_component =  children_by_id [(( proto_conn [ "source"]) [ "id"])];/* line 20 */
+
     let target_component =  children_by_id [(( proto_conn [ "target"]) [ "id"])];/* line 21 */
     if ( source_component ==  null) {                  /* line 22 */
       load_error ( ( "internal error: .Across connection source not ok ".toString ()+ ( proto_conn [ "source"]) [ "name"].toString ()) )/* line 23 */
@@ -355,8 +380,10 @@ function create_across_connector (container,proto_conn,connectors,children_by_id
 }
 
 function create_up_connector (container,proto_conn,connectors,children_by_id) {/* line 35 */
+
     let  connector =  new Connector ();                /* line 36 */;
     connector.direction =  "up";                       /* line 37 */
+
     let source_component =  children_by_id [(( proto_conn [ "source"]) [ "id"])];/* line 38 */
     if ( source_component ==  null) {                  /* line 39 */
       load_error ( ( "internal error: .Up connection source not ok ".toString ()+ ( proto_conn [ "source"]) [ "name"].toString ()) )/* line 40 */
@@ -369,6 +396,7 @@ function create_up_connector (container,proto_conn,connectors,children_by_id) {/
 }
 
 function create_through_connector (container,proto_conn,connectors,children_by_id) {/* line 48 */
+
     let  connector =  new Connector ();                /* line 49 */;
     connector.direction =  "through";                  /* line 50 */
     connector.sender = mkSender ( container.name, container, proto_conn [ "source_port"])/* line 51 */;
@@ -377,20 +405,27 @@ function create_through_connector (container,proto_conn,connectors,children_by_i
 }
                                                        /* line 56 */
 function container_instantiator (reg,owner,container_name,desc,arg) {/* line 57 *//* line 58 */
+
     let container = make_container ( container_name, owner)/* line 59 */;
+
     let children = [];                                 /* line 60 */
+
     let children_by_id = {};
     /*  not strictly necessary, but, we can remove 1 runtime lookup by "compiling it out“ here *//* line 61 */
     /*  collect children */                            /* line 62 */
     for (let child_desc of  desc [ "children"]) {      /* line 63 */
+
       let child_instance = get_component_instance ( reg, child_desc [ "name"], container)/* line 64 */;
       children.push ( child_instance)                  /* line 65 */
+
       let id =  child_desc [ "id"];                    /* line 66 */
       children_by_id [id] =  child_instance;           /* line 67 *//* line 68 *//* line 69 */
     }
     container.children =  children;                    /* line 70 *//* line 71 */
+
     let connectors = [];                               /* line 72 */
     for (let proto_conn of  desc [ "connections"]) {   /* line 73 */
+
       let  connector =  new Connector ();              /* line 74 */;
       if ( proto_conn [ "dir"] ==  enumDown) {         /* line 75 */
         connectors.push (create_down_connector ( container, proto_conn, connectors, children_by_id)) /* line 76 */
@@ -438,18 +473,22 @@ function destroy_container (eh) {                      /* line 108 *//* line 109
 
 /*  Checks if two senders match, by pointer equality and port name matching. *//* line 111 */
 function sender_eq (s1,s2) {                           /* line 112 */
+
     let same_components = ( s1.component ==  s2.component);/* line 113 */
+
     let same_ports = ( s1.port ==  s2.port);           /* line 114 */
     return (( same_components) && ( same_ports));      /* line 115 *//* line 116 *//* line 117 */
 }
 
 /*  Delivers the given mevent to the receiver of this connector. *//* line 118 *//* line 119 */
 function deposit (parent,conn,mevent) {                /* line 120 */
+
     let new_mevent = make_mevent ( conn.receiver.port, mevent.payload)/* line 121 */;
     push_mevent ( parent, conn.receiver.component, conn.receiver.queue, new_mevent)/* line 122 *//* line 123 *//* line 124 */
 }
 
 function force_tick (parent,eh) {                      /* line 125 */
+
     let tick_mev = make_mevent ( ".",new_datum_bang ())/* line 126 */;
     push_mevent ( parent, eh, eh.inq, tick_mev)        /* line 127 */
     return  tick_mev;                                  /* line 128 *//* line 129 *//* line 130 */
@@ -485,6 +524,7 @@ function step_children (container,causingMevent) {     /* line 154 */
       /*  child = container represents self, skip it *//* line 159 */
       if (((! (is_self ( child, container))))) {       /* line 160 */
         if (((! ((0=== child.inq.length))))) {         /* line 161 */
+
           let mev =  child.inq.shift ()                /* line 162 */;
           step_child_once ( child, mev)                /* line 163 *//* line 164 */
           destroy_mevent ( mev)                        /* line 165 */
@@ -493,6 +533,7 @@ function step_children (container,causingMevent) {     /* line 154 */
           if ( child.state ==  "idle") {               /* line 167 *//* line 168 */
           }
           else {                                       /* line 169 */
+
             let mev = force_tick ( container, child)   /* line 170 */;
             step_child_once ( child, mev)              /* line 171 */
             destroy_mevent ( mev)                      /* line 172 *//* line 173 */
@@ -509,6 +550,7 @@ function step_children (container,causingMevent) {     /* line 154 */
         container.state =  "active";                   /* line 183 *//* line 184 */
       }                                                /* line 185 */
       while (((! ((0=== child.outq.length))))) {       /* line 186 */
+
         let mev =  child.outq.shift ()                 /* line 187 */;
         route ( container, child, mev)                 /* line 188 */
         destroy_mevent ( mev)                          /* line 189 *//* line 190 */
@@ -530,8 +572,10 @@ function is_tick (mev) {                               /* line 200 */
 /*  Routes a single mevent to all matching destinations, according to *//* line 204 */
 /*  the container's connection network. */             /* line 205 *//* line 206 */
 function route (container,from_component,mevent) {     /* line 207 */
+
     let  was_sent =  false;
     /*  for checking that output went somewhere (at least during bootstrap) *//* line 208 */
+
     let  fromname =  "";                               /* line 209 *//* line 210 */
     ticktime =  ticktime+ 1;                           /* line 211 */
     if (is_tick ( mevent)) {                           /* line 212 */
@@ -544,6 +588,7 @@ function route (container,from_component,mevent) {     /* line 207 */
       if (((! (is_self ( from_component, container))))) {/* line 217 */
         fromname =  from_component.name;               /* line 218 *//* line 219 */
       }
+
       let from_sender = mkSender ( fromname, from_component, mevent.port)/* line 220 */;/* line 221 */
       for (let connector of  container.connections) {  /* line 222 */
         if (sender_eq ( from_sender, connector.sender)) {/* line 223 */
@@ -573,6 +618,7 @@ function child_is_ready (eh) {                         /* line 243 */
 /*  Creates a component that acts as a container. It is the same as a `Eh` instance *//* line 248 */
 /*  whose handler function is `container_handler`. */  /* line 249 */
 function make_container (name,owner) {                 /* line 250 */
+
     let  eh =  new Eh ();                              /* line 251 */;
     eh.name =  name;                                   /* line 252 */
     eh.owner =  owner;                                 /* line 253 */
@@ -587,15 +633,18 @@ function make_container (name,owner) {                 /* line 250 */
 /*  Sends a mevent on the given `port` with `data`, placing it on the output *//* line 262 */
 /*  of the given component. */                         /* line 263 *//* line 264 */
 function send (eh,port,obj,causingMevent) {            /* line 265 */
+
     let  d =  new Datum ();                            /* line 266 */;
     d.v =  obj;                                        /* line 267 */
     d.clone =  function () {return obj_clone ( d)      /* line 268 */;};
     d.reclaim =  null;                                 /* line 269 */
+
     let mev = make_mevent ( port, d)                   /* line 270 */;
     put_output ( eh, mev)                              /* line 271 *//* line 272 *//* line 273 */
 }
 
 function forward (eh,port,mev) {                       /* line 274 */
+
     let fwdmev = make_mevent ( port, mev.payload)      /* line 275 */;
     put_output ( eh, fwdmev)                           /* line 276 *//* line 277 *//* line 278 */
 }
@@ -622,7 +671,9 @@ function obj_clone (obj) {                             /* line 295 */
 /*  Creates a new leaf component out of a handler function, and a data parameter *//* line 1 */
 /*  that will be passed back to your handler when called. *//* line 2 *//* line 3 */
 function make_leaf (name,owner,instance_data,arg,handler,reset_handler) {/* line 4 */
+
     let  eh =  new Eh ();                              /* line 5 */;
+
     let  nm =  "";                                     /* line 6 */
     if ( null!= owner) {                               /* line 7 */
       nm =  owner.name;                                /* line 8 *//* line 9 */
@@ -652,8 +703,11 @@ function leaf_reset (part) {                           /* line 23 */
 }
 /*  (This used to be called `external` due to historical reasons). This has evolved into 2 kinds of Leaf parts: AOT and JIT (statically generated before runtime, vs. dynamically generated at runtime). If a part name begins with ;:', it is treated specially as a JIT part, else the part is assumed to have been pre-loaded into the register in the regular way.  *//* line 1 *//* line 2 */
 function jit_instantiate (reg,owner,name,arg) {        /* line 3 */
+
     let name_with_id = gensymbol ( name)               /* line 4 */;
+
     let  inst = make_leaf ( name_with_id, owner, null, arg, handle_jit, null)/* line 5 */;
+
     let  firstc =  name [ 1];                          /* line 6 */
     if (( firstc!= "$")) {                             /* line 7 */
       /*  probes get to go to the front of the line  *//* line 8 */
@@ -663,7 +717,9 @@ function jit_instantiate (reg,owner,name,arg) {        /* line 3 */
 }
 
 function handle_jit (eh,mev) {                         /* line 14 */
+
     let s =  eh.arg;                                   /* line 15 */
+
     let  firstc =  s [ 1];                             /* line 16 */
     if ( firstc ==  "$") {                             /* line 17 */
       shell_out_handler ( eh,    s.substring (1) .substring (1) .substring (1) , mev)/* line 18 */
@@ -678,17 +734,25 @@ function handle_jit (eh,mev) {                         /* line 14 */
 }
 
 function probe_handler (eh,tag,mev) {                  /* line 27 */
+
     let s =  mev.payload.v;                            /* line 28 */
     console.error ( "Info" + ": " +  ( "  @".toString ()+  (`${ ticktime}`.toString ()+  ( "  ".toString ()+  ( "probe ".toString ()+  ( eh.name.toString ()+  ( ": ".toString ()+ `${ s}`.toString ()) .toString ()) .toString ()) .toString ()) .toString ()) .toString ()) )/* line 36 *//* line 37 *//* line 38 */
 }
 
 function shell_out_handler (eh,cmd,mev) {              /* line 39 */
+
     let s =  mev.payload.v;                            /* line 40 */
+
     let  ret =  null;                                  /* line 41 */
+
     let  rc =  null;                                   /* line 42 */
+
     let  stdout =  null;                               /* line 43 */
+
     let  stderr =  null;                               /* line 44 */
+
     let  command =  cmd;                               /* line 45 */
+
     let  pbpRoot = process.env.PBP                     /* line 46 */;
     if ( pbpRoot!= "") {                               /* line 47 */
       command =  command.replaceAll ( "_/",  ( pbpRoot.toString ()+  "/".toString ()) )/* line 50 */;/* line 51 */
@@ -713,6 +777,7 @@ function clone_string (s) {                            /* line 1 */
 }
                                                        /* line 5 */
 function trash_instantiate (reg,owner,name,template_data,arg) {/* line 6 */
+
     let name_with_id = gensymbol ( "trash")            /* line 7 */;
     return make_leaf ( name_with_id, owner, null, "", trash_handler, null)/* line 8 */;/* line 9 *//* line 10 */
 }
@@ -742,16 +807,20 @@ function reclaim_Buffers_from_heap (inst) {            /* line 26 *//* line 27 *
 }
 
 function deracer_reset_handler (eh) {                  /* line 30 */
+
     let  inst =  eh.instance_data;                     /* line 31 */
     inst.state =  "idle";                              /* line 32 */
     inst.buffer =  new TwoMevents ();                  /* line 33 */;/* line 34 *//* line 35 */
 }
 
 function deracer_instantiate (reg,owner,name,template_data,arg) {/* line 36 */
+
     let name_with_id = gensymbol ( "deracer")          /* line 37 */;
+
     let  inst =  new Deracer_Instance_Data ();         /* line 38 */;
     inst.state =  "idle";                              /* line 39 */
     inst.buffer =  new TwoMevents ();                  /* line 40 */;
+
     let eh = make_leaf ( name_with_id, owner, inst, "", deracer_handler, deracer_reset_handler)/* line 41 */;
     return  eh;                                        /* line 42 *//* line 43 *//* line 44 */
 }
@@ -763,6 +832,7 @@ function send_firstmev_then_secondmev (eh,inst) {      /* line 45 */
 }
 
 function deracer_handler (eh,mev) {                    /* line 51 */
+
     let  inst =  eh.instance_data;                     /* line 52 */
     if ( inst.state ==  "idle") {                      /* line 53 */
       if ( "1" ==  mev.port) {                         /* line 54 */
@@ -803,11 +873,13 @@ function deracer_handler (eh,mev) {                    /* line 51 */
 }
 
 function low_level_read_text_file_instantiate (reg,owner,name,template_data,arg) {/* line 84 */
+
     let name_with_id = gensymbol ( "Low Level Read Text File")/* line 85 */;
     return make_leaf ( name_with_id, owner, null, "", low_level_read_text_file_handler, null)/* line 86 */;/* line 87 *//* line 88 */
 }
 
 function low_level_read_text_file_handler (eh,mev) {   /* line 89 */
+
     let fname =  mev.payload.v;                        /* line 90 */
 
     if (fname == "0") {
@@ -824,6 +896,7 @@ function low_level_read_text_file_handler (eh,mev) {   /* line 89 */
 }
 
 function ensure_string_datum_instantiate (reg,owner,name,template_data,arg) {/* line 94 */
+
     let name_with_id = gensymbol ( "Ensure String Datum")/* line 95 */;
     return make_leaf ( name_with_id, owner, null, "", ensure_string_datum_handler, null)/* line 96 */;/* line 97 *//* line 98 */
 }
@@ -833,6 +906,7 @@ function ensure_string_datum_handler (eh,mev) {        /* line 99 */
       forward ( eh, "", mev)                           /* line 101 */
     }
     else {                                             /* line 102 */
+
       let emev =  ( "*** ensure: type error (expected a string payload) but got ".toString ()+  mev.payload.toString ()) /* line 103 */;
       send ( eh, "✗", emev, mev)                       /* line 104 *//* line 105 */
     }                                                  /* line 106 *//* line 107 */
@@ -851,18 +925,23 @@ function syncfilewrite_reset_handler (eh) {            /* line 112 */
 
 /*  temp copy for bootstrap, sends "done“ (error during bootstrap if not wired) *//* line 116 */
 function syncfilewrite_instantiate (reg,owner,name,template_data,arg) {/* line 117 */
+
     let name_with_id = gensymbol ( "syncfilewrite")    /* line 118 */;
+
     let inst =  new Syncfilewrite_Data ();             /* line 119 */;
     return make_leaf ( name_with_id, owner, inst, "", syncfilewrite_handler, syncfilewrite_reset_handler)/* line 120 */;/* line 121 *//* line 122 */
 }
 
 function syncfilewrite_handler (eh,mev) {              /* line 123 */
+
     let  inst =  eh.instance_data;                     /* line 124 */
     if ( "filename" ==  mev.port) {                    /* line 125 */
       inst.filename =  mev.payload.v;                  /* line 126 */
     }
     else if ( "input" ==  mev.port) {                  /* line 127 */
+
       let contents =  mev.payload.v;                   /* line 128 */
+
       let  f = open ( inst.filename, "w")              /* line 129 */;
       if ( f!= null) {                                 /* line 130 */
         f.write ( mev.payload.v)                       /* line 131 */
@@ -884,18 +963,22 @@ class StringConcat_Instance_Data {
 }
                                                        /* line 144 */
 function stringconcat_reset_handler (eh) {             /* line 145 */
+
     let  inst =  eh.instance_data;                     /* line 146 */
     inst.buffer1 =  null;                              /* line 147 */
     inst.buffer2 =  null;                              /* line 148 *//* line 149 *//* line 150 */
 }
 
 function stringconcat_instantiate (reg,owner,name,template_data,arg) {/* line 151 */
+
     let name_with_id = gensymbol ( "stringconcat")     /* line 152 */;
+
     let instp =  new StringConcat_Instance_Data ();    /* line 153 */;
     return make_leaf ( name_with_id, owner, instp, "", stringconcat_handler, stringconcat_reset_handler)/* line 154 */;/* line 155 *//* line 156 */
 }
 
 function stringconcat_handler (eh,mev) {               /* line 157 */
+
     let  inst =  eh.instance_data;                     /* line 158 */
     if ( "1" ==  mev.port) {                           /* line 159 */
       inst.buffer1 = clone_string ( mev.payload.v)     /* line 160 */;
@@ -916,6 +999,7 @@ function stringconcat_handler (eh,mev) {               /* line 157 */
 
 function maybe_stringconcat (eh,inst,mev) {            /* line 173 */
     if ((( inst.buffer1!= null) && ( inst.buffer2!= null))) {/* line 174 */
+
       let  concatenated_string =  "";                  /* line 175 */
       if ( 0 == ( inst.buffer1.length)) {              /* line 176 */
         concatenated_string =  inst.buffer2;           /* line 177 */
@@ -934,7 +1018,9 @@ function maybe_stringconcat (eh,inst,mev) {            /* line 173 */
 
 /*  */                                                 /* line 189 *//* line 190 */
 function string_constant_instantiate (reg,owner,name,template_data,arg) {/* line 191 *//* line 192 */
+
     let name_with_id = gensymbol ( "strconst")         /* line 193 */;
+
     let  s =  template_data;                           /* line 194 */
     if ( projectRoot!= "") {                           /* line 195 */
       s =  s.replaceAll ( "_00_",  projectRoot)        /* line 196 */;/* line 197 */
@@ -943,11 +1029,13 @@ function string_constant_instantiate (reg,owner,name,template_data,arg) {/* line
 }
 
 function string_constant_handler (eh,mev) {            /* line 201 */
+
     let s =  eh.instance_data;                         /* line 202 */
     send ( eh, "", s, mev)                             /* line 203 *//* line 204 *//* line 205 */
 }
 
 function fakepipename_instantiate (reg,owner,name,template_data,arg) {/* line 206 */
+
     let instance_name = gensymbol ( "fakepipe")        /* line 207 */;
     return make_leaf ( instance_name, owner, null, "", fakepipename_handler, null)/* line 208 */;/* line 209 *//* line 210 */
 }
@@ -967,18 +1055,23 @@ class Switch1star_Instance_Data {
 }
                                                        /* line 223 */
 function switch1star_reset_handler (eh) {              /* line 224 */
+
     let  inst =  eh.instance_data;                     /* line 225 */
     inst =  new Switch1star_Instance_Data ();          /* line 226 */;/* line 227 *//* line 228 */
 }
 
 function switch1star_instantiate (reg,owner,name,template_data,arg) {/* line 229 */
+
     let name_with_id = gensymbol ( "switch1*")         /* line 230 */;
+
     let instp =  new Switch1star_Instance_Data ();     /* line 231 */;
     return make_leaf ( name_with_id, owner, instp, "", switch1star_handler, switch1star_reset_handler)/* line 232 */;/* line 233 *//* line 234 */
 }
 
 function switch1star_handler (eh,mev) {                /* line 235 */
+
     let  inst =  eh.instance_data;                     /* line 236 */
+
     let whichOutput =  inst.state;                     /* line 237 */
     if ( "" ==  mev.port) {                            /* line 238 */
       if ( "1" ==  whichOutput) {                      /* line 239 */
@@ -1012,12 +1105,15 @@ function strcatstar_reset_handler (eh) {               /* line 258 */
 }
 
 function strcatstar_instantiate (reg,owner,name,template_data,arg) {/* line 262 */
+
     let name_with_id = gensymbol ( "String Concat *")  /* line 263 */;
+
     let instp =  new StringAccumulator ();             /* line 264 */;
     return make_leaf ( name_with_id, owner, instp, "", strcatstar_handler, strcatstar_reset_handler)/* line 265 */;/* line 266 *//* line 267 */
 }
 
 function strcatstar_handler (eh,mev) {                 /* line 268 */
+
     let  accum =  eh.instance_data;                    /* line 269 */
     if ( "" ==  mev.port) {                            /* line 270 */
       accum.s =  ( accum.s.toString ()+  mev.payload.v.toString ()) /* line 271 */;
@@ -1031,14 +1127,19 @@ function strcatstar_handler (eh,mev) {                 /* line 268 */
 }
 
 function stop_instantiate (reg,owner,name,template_data,arg) {/* line 279 */
+
     let name_with_id = gensymbol ( "Stop")             /* line 280 */;
+
     let inst =  null;                                  /* line 281 */
     return make_leaf ( name_with_id, owner, inst, "", stop_handler, null)/* line 282 */;/* line 283 *//* line 284 */
 }
 
 function stop_handler (eh,mev) {                       /* line 285 */
+
     let  inst =  eh.instance_data;                     /* line 286 */
+
     let  parent =  eh.owner;                           /* line 287 */
+
     let  s =  ( "   !!! stopping: '".toString ()+  ( parent.name.toString ()+  "'".toString ()) .toString ()) /* line 288 */;
     console.error ( s);                                /* line 289 */
                                                        /* line 290 */
@@ -1079,8 +1180,10 @@ function runtime_error (s) {                           /* line 12 *//* line 13 *
 }
                                                        /* line 19 */
 function initialize_component_palette_from_files (diagram_source_files) {/* line 20 */
+
     let  reg = make_component_registry ();             /* line 21 */
     for (let diagram_source of  diagram_source_files) {/* line 22 */
+
       let all_containers_within_single_file = lnet2internal_from_file ( diagram_source)/* line 23 */;
       for (let container of  all_containers_within_single_file) {/* line 24 */
         register_component ( reg,mkTemplate ( container [ "name"], container, container_instantiator))/* line 25 *//* line 26 */
@@ -1091,7 +1194,9 @@ function initialize_component_palette_from_files (diagram_source_files) {/* line
 }
 
 function initialize_component_palette_from_string (lnet) {/* line 32 */
+
     let  reg = make_component_registry ();             /* line 33 */
+
     let all_containers = lnet2internal_from_string ( lnet)/* line 34 */;
     for (let container of  all_containers) {           /* line 35 */
       register_component ( reg,mkTemplate ( container [ "name"], container, container_instantiator))/* line 36 *//* line 37 */
@@ -1101,26 +1206,33 @@ function initialize_component_palette_from_string (lnet) {/* line 32 */
 }
 
 function initialize_from_files (diagram_names) {       /* line 41 */
+
     let arg =  null;                                   /* line 42 */
+
     let palette = initialize_component_palette_from_files ( diagram_names)/* line 43 */;
     return [ palette,[ diagram_names, arg]];           /* line 44 *//* line 45 *//* line 46 */
 }
 
 function initialize_from_string () {                   /* line 47 */
+
     let arg =  null;                                   /* line 48 */
+
     let palette = initialize_component_palette_from_string ();/* line 49 */
     return [ palette,[ null, arg]];                    /* line 50 *//* line 51 *//* line 52 */
 }
 
 function start (arg,part_name,palette,env) {           /* line 53 */
+
     let part = start_bare ( part_name, palette, env)   /* line 54 */;
     inject ( part, "", arg)                            /* line 55 */
     finalize ( part)                                   /* line 56 *//* line 57 *//* line 58 */
 }
 
 function start_bare (part_name,palette,env) {          /* line 59 */
+
     let diagram_names =  env [ 0];                     /* line 60 */
     /*  get entrypoint container */                    /* line 61 */
+
     let  part = get_component_instance ( palette, part_name, null)/* line 62 */;
     if ( null ==  part) {                              /* line 63 */
       load_error ( ( "Couldn;t find container with page name /".toString ()+  ( part_name.toString ()+  ( "/ in files ".toString ()+  (`${ diagram_names}`.toString ()+  " (check tab names, or disable compression?)".toString ()) .toString ()) .toString ()) .toString ()) )/* line 67 *//* line 68 */
@@ -1130,10 +1242,12 @@ function start_bare (part_name,palette,env) {          /* line 59 */
 
 function inject (part,port,payload) {                  /* line 72 */
     if ((!  load_errors)) {                            /* line 73 */
+
       let  d =  new Datum ();                          /* line 74 */;
       d.v =  payload;                                  /* line 75 */
       d.clone =  function () {return obj_clone ( d)    /* line 76 */;};
       d.reclaim =  null;                               /* line 77 */
+
       let  mev = make_mevent ( port, d)                /* line 78 */;
       inject_mevent ( part, mev)                       /* line 79 */
     }
@@ -1147,6 +1261,7 @@ function finalize (part) {                             /* line 85 */
 }
 
 function new_datum_bang () {                           /* line 89 */
+
     let  d =  new Datum ();                            /* line 90 */;
     d.v =  "!";                                        /* line 91 */
     d.clone =  function () {return obj_clone ( d)      /* line 92 */;};

@@ -144,6 +144,7 @@ x))))
 (defparameter  counter  0)                                  #|line 19|# #|line 20|#
 (defun gensymbol (&optional  s)
   (declare (ignorable  s))                                  #|line 21|# #|line 22|#
+
   (let ((name_with_id  (concatenate 'string  s (funcall (quote subscripted_digit)   counter )) #|line 23|#))
     (declare (ignorable name_with_id))
     (setf  counter (+  counter  1))                         #|line 24|#
@@ -170,8 +171,10 @@ x))))
   ) #|  Utility for making a `Mevent`. Used to safely "seed“ mevents |# #|line 23|# #|  entering the very top of a network. |# #|line 24|#
 (defun make_mevent (&optional  port  datum)
   (declare (ignorable  port  datum))                        #|line 25|#
+
   (let ((p (funcall (quote clone_string)   port             #|line 26|#)))
     (declare (ignorable p))
+
     (let (( m  (make-instance 'Mevent)                      #|line 27|#))
       (declare (ignorable  m))
       (setf (slot-value  m 'port)  p)                       #|line 28|#
@@ -180,6 +183,7 @@ x))))
   ) #|  Clones a mevent. Primarily used internally for “fanning out“ a mevent to multiple destinations. |# #|line 33|#
 (defun mevent_clone (&optional  mev)
   (declare (ignorable  mev))                                #|line 34|#
+
   (let (( m  (make-instance 'Mevent)                        #|line 35|#))
     (declare (ignorable  m))
     (setf (slot-value  m 'port) (funcall (quote clone_port)  (slot-value  mev 'port)  #|line 36|#))
@@ -248,6 +252,7 @@ x))))
                                                             #|line 38|#
 (defun mkSender (&optional  name  component  port)
   (declare (ignorable  name  component  port))              #|line 39|#
+
   (let (( s  (make-instance 'Sender)                        #|line 40|#))
     (declare (ignorable  s))
     (setf (slot-value  s 'name)  name)                      #|line 41|#
@@ -257,6 +262,7 @@ x))))
   )
 (defun mkReceiver (&optional  name  component  port  q)
   (declare (ignorable  name  component  port  q))           #|line 47|#
+
   (let (( r  (make-instance 'Receiver)                      #|line 48|#))
     (declare (ignorable  r))
     (setf (slot-value  r 'name)  name)                      #|line 49|#
@@ -280,6 +286,7 @@ x))))
                                                             #|line 10|#
 (defun mkTemplate (&optional  name  template_data  instantiator)
   (declare (ignorable  name  template_data  instantiator))  #|line 11|#
+
   (let (( templ  (make-instance 'Template)                  #|line 12|#))
     (declare (ignorable  templ))
     (setf (slot-value  templ 'name)  name)                  #|line 13|#
@@ -289,8 +296,10 @@ x))))
   )                                                         #|line 19|# #|  convert a little-network to internal form (an object data structure created by json parser) ...  |# #|line 20|# #|  the actual data structure depends on the json parser library used by the target language  |# #|line 21|# #|  the form of the data structure doesn;t matter here, as long as we use lookup operators "@" in this .rt code  |# #|line 22|# #|line 23|# #|  ... by reading the little-net from an external file  |# #|line 24|#
 (defun lnet2internal_from_file (&optional  container_xml)
   (declare (ignorable  container_xml))                      #|line 25|#
+
   (let ((pathname (uiop:getenv "PBPWD")                     #|line 26|#))
     (declare (ignorable pathname))
+
     (let ((filename  container_xml                          #|line 27|#))
       (declare (ignorable filename))
 
@@ -322,6 +331,7 @@ x))))
   )
 (defun abstracted_register_component (&optional  reg  template  ok_to_overwrite)
   (declare (ignorable  reg  template  ok_to_overwrite))     #|line 47|#
+
   (let ((name (funcall (quote mangle_name)  (slot-value  template 'name)  #|line 48|#)))
     (declare (ignorable name))
     (cond
@@ -340,12 +350,15 @@ x))))
   #|  ":?<string>" is a probe part that is tagged with <string>  |# #|line 60|#
   #|  ":$ <command>" is a shell-out part that sends <command> to the operating system shell  |# #|line 61|#
   #|  ":<string>" else, it's just treated as a string part that produces <string> on its output  |# #|line 62|#
+
   (let ((template_name (funcall (quote mangle_name)   full_name  #|line 63|#)))
     (declare (ignorable template_name))
     (cond
       (( equal    ":"  (string (char  full_name 0)))        #|line 64|#
+
         (let ((instance_name (funcall (quote generate_instance_name)   owner  template_name  #|line 65|#)))
           (declare (ignorable instance_name))
+
           (let ((instance (funcall (quote jit_instantiate)   reg  owner  instance_name  full_name  #|line 66|#)))
             (declare (ignorable instance))
             (return-from ⟪functionName⟫  instance)          #|line 67|#))
@@ -353,6 +366,7 @@ x))))
       (t                                                    #|line 68|#
         (cond
           (( dict-in?   template_name (slot-value  reg 'templates)) #|line 69|#
+
             (let ((template (gethash template_name (slot-value  reg 'templates))))
               (declare (ignorable template))                #|line 70|#
               (cond
@@ -361,8 +375,10 @@ x))))
                   (return-from ⟪functionName⟫  nil)         #|line 73|#
                   )
                 (t                                          #|line 74|#
+
                   (let ((instance_name (funcall (quote generate_instance_name)   owner  template_name  #|line 75|#)))
                     (declare (ignorable instance_name))
+
                     (let ((instance (funcall (slot-value  template 'instantiator)   reg  owner  instance_name (slot-value  template 'template_data)  ""  #|line 76|#)))
                       (declare (ignorable instance))
                       (return-from ⟪functionName⟫  instance) #|line 77|#)) #|line 78|#
@@ -376,8 +392,10 @@ x))))
   )
 (defun generate_instance_name (&optional  owner  template_name)
   (declare (ignorable  owner  template_name))               #|line 86|#
+
   (let ((owner_name  ""))
     (declare (ignorable owner_name))                        #|line 87|#
+
     (let ((instance_name  template_name))
       (declare (ignorable instance_name))                   #|line 88|#
       (cond
@@ -398,14 +416,18 @@ x))))
 (defun create_down_connector (&optional  container  proto_conn  connectors  children_by_id)
   (declare (ignorable  container  proto_conn  connectors  children_by_id)) #|line 1|#
   #|  JSON: {;dir': 0, 'source': {'name': '', 'id': 0}, 'source_port': '', 'target': {'name': 'Echo', 'id': 12}, 'target_port': ''}, |# #|line 2|#
+
   (let (( connector  (make-instance 'Connector)             #|line 3|#))
     (declare (ignorable  connector))
     (setf (slot-value  connector 'direction)  "down")       #|line 4|#
     (setf (slot-value  connector 'sender) (funcall (quote mkSender)  (slot-value  container 'name)  container (gethash  "source_port"  proto_conn)  #|line 5|#))
+
     (let ((target_proto (gethash  "target"  proto_conn)))
       (declare (ignorable target_proto))                    #|line 6|#
+
       (let ((id_proto (gethash  "id"  target_proto)))
         (declare (ignorable id_proto))                      #|line 7|#
+
         (let ((target_component (gethash id_proto  children_by_id)))
           (declare (ignorable target_component))            #|line 8|#
           (cond
@@ -419,11 +441,14 @@ x))))
   )
 (defun create_across_connector (&optional  container  proto_conn  connectors  children_by_id)
   (declare (ignorable  container  proto_conn  connectors  children_by_id)) #|line 17|#
+
   (let (( connector  (make-instance 'Connector)             #|line 18|#))
     (declare (ignorable  connector))
     (setf (slot-value  connector 'direction)  "across")     #|line 19|#
+
     (let ((source_component (gethash (gethash  "id" (gethash  "source"  proto_conn))  children_by_id)))
       (declare (ignorable source_component))                #|line 20|#
+
       (let ((target_component (gethash (gethash  "id" (gethash  "target"  proto_conn))  children_by_id)))
         (declare (ignorable target_component))              #|line 21|#
         (cond
@@ -444,9 +469,11 @@ x))))
   )
 (defun create_up_connector (&optional  container  proto_conn  connectors  children_by_id)
   (declare (ignorable  container  proto_conn  connectors  children_by_id)) #|line 35|#
+
   (let (( connector  (make-instance 'Connector)             #|line 36|#))
     (declare (ignorable  connector))
     (setf (slot-value  connector 'direction)  "up")         #|line 37|#
+
     (let ((source_component (gethash (gethash  "id" (gethash  "source"  proto_conn))  children_by_id)))
       (declare (ignorable source_component))                #|line 38|#
       (cond
@@ -461,6 +488,7 @@ x))))
   )
 (defun create_through_connector (&optional  container  proto_conn  connectors  children_by_id)
   (declare (ignorable  container  proto_conn  connectors  children_by_id)) #|line 48|#
+
   (let (( connector  (make-instance 'Connector)             #|line 49|#))
     (declare (ignorable  connector))
     (setf (slot-value  connector 'direction)  "through")    #|line 50|#
@@ -470,10 +498,13 @@ x))))
   )                                                         #|line 56|#
 (defun container_instantiator (&optional  reg  owner  container_name  desc  arg)
   (declare (ignorable  reg  owner  container_name  desc  arg)) #|line 57|# #|line 58|#
+
   (let ((container (funcall (quote make_container)   container_name  owner  #|line 59|#)))
     (declare (ignorable container))
+
     (let ((children  nil))
       (declare (ignorable children))                        #|line 60|#
+
       (let ((children_by_id  (dict-fresh)))
         (declare (ignorable children_by_id))
         #|  not strictly necessary, but, we can remove 1 runtime lookup by "compiling it out“ here |# #|line 61|#
@@ -482,20 +513,24 @@ x))))
           do
             (progn
               child_desc                                    #|line 63|#
+
               (let ((child_instance (funcall (quote get_component_instance)   reg (gethash  "name"  child_desc)  container  #|line 64|#)))
                 (declare (ignorable child_instance))
                 (setf  children (append  children (list  child_instance))) #|line 65|#
+
                 (let ((id (gethash  "id"  child_desc)))
                   (declare (ignorable id))                  #|line 66|#
                   (setf (gethash id  children_by_id)  child_instance) #|line 67|# #|line 68|#)) #|line 69|#
               ))
         (setf (slot-value  container 'children)  children)  #|line 70|# #|line 71|#
+
         (let ((connectors  nil))
           (declare (ignorable connectors))                  #|line 72|#
           (loop for proto_conn in (gethash  "connections"  desc)
             do
               (progn
                 proto_conn                                  #|line 73|#
+
                 (let (( connector  (make-instance 'Connector) #|line 74|#))
                   (declare (ignorable  connector))
                   (cond
@@ -547,20 +582,24 @@ x))))
   ) #|  Checks if two senders match, by pointer equality and port name matching. |# #|line 111|#
 (defun sender_eq (&optional  s1  s2)
   (declare (ignorable  s1  s2))                             #|line 112|#
+
   (let ((same_components ( equal   (slot-value  s1 'component) (slot-value  s2 'component))))
     (declare (ignorable same_components))                   #|line 113|#
+
     (let ((same_ports ( equal   (slot-value  s1 'port) (slot-value  s2 'port))))
       (declare (ignorable same_ports))                      #|line 114|#
       (return-from ⟪functionName⟫ ( and   same_components  same_ports)) #|line 115|#)) #|line 116|#
   ) #|  Delivers the given mevent to the receiver of this connector. |# #|line 118|# #|line 119|#
 (defun deposit (&optional  parent  conn  mevent)
   (declare (ignorable  parent  conn  mevent))               #|line 120|#
+
   (let ((new_mevent (funcall (quote make_mevent)  (slot-value (slot-value  conn 'receiver) 'port) (slot-value  mevent 'payload)  #|line 121|#)))
     (declare (ignorable new_mevent))
     (funcall (quote push_mevent)   parent (slot-value (slot-value  conn 'receiver) 'component) (slot-value (slot-value  conn 'receiver) 'queue)  new_mevent  #|line 122|#)) #|line 123|#
   )
 (defun force_tick (&optional  parent  eh)
   (declare (ignorable  parent  eh))                         #|line 125|#
+
   (let ((tick_mev (funcall (quote make_mevent)   "." (funcall (quote new_datum_bang) )  #|line 126|#)))
     (declare (ignorable tick_mev))
     (funcall (quote push_mevent)   parent  eh (slot-value  eh 'inq)  tick_mev  #|line 127|#)
@@ -605,6 +644,7 @@ x))))
           ((not (funcall (quote is_self)   child  container )) #|line 160|#
             (cond
               ((not (empty? (slot-value  child 'inq)))      #|line 161|#
+
                 (let ((mev (dequeue (slot-value  child 'inq)) #|line 162|#))
                   (declare (ignorable mev))
                   (funcall (quote step_child_once)   child  mev  #|line 163|#) #|line 164|#
@@ -616,6 +656,7 @@ x))))
                     #| pass |#                              #|line 168|#
                     )
                   (t                                        #|line 169|#
+
                     (let ((mev (funcall (quote force_tick)   container  child  #|line 170|#)))
                       (declare (ignorable mev))
                       (funcall (quote step_child_once)   child  mev  #|line 171|#)
@@ -639,6 +680,7 @@ x))))
         (loop while (not (empty? (slot-value  child 'outq)))
           do
             (progn                                          #|line 186|#
+
               (let ((mev (dequeue (slot-value  child 'outq)) #|line 187|#))
                 (declare (ignorable mev))
                 (funcall (quote route)   container  child  mev  #|line 188|#)
@@ -660,9 +702,11 @@ x))))
   ) #|  Routes a single mevent to all matching destinations, according to |# #|line 204|# #|  the container's connection network. |# #|line 205|# #|line 206|#
 (defun route (&optional  container  from_component  mevent)
   (declare (ignorable  container  from_component  mevent))  #|line 207|#
+
   (let (( was_sent  nil))
     (declare (ignorable  was_sent))
     #|  for checking that output went somewhere (at least during bootstrap) |# #|line 208|#
+
     (let (( fromname  ""))
       (declare (ignorable  fromname))                       #|line 209|# #|line 210|#
       (setf  ticktime (+  ticktime  1))                     #|line 211|#
@@ -681,6 +725,7 @@ x))))
             ((not (funcall (quote is_self)   from_component  container )) #|line 217|#
               (setf  fromname (slot-value  from_component 'name)) #|line 218|# #|line 219|#
               ))
+
           (let ((from_sender (funcall (quote mkSender)   fromname  from_component (slot-value  mevent 'port)  #|line 220|#)))
             (declare (ignorable from_sender))               #|line 221|#
             (loop for connector in (slot-value  container 'connections)
@@ -718,6 +763,7 @@ x))))
   )                                                         #|line 247|# #|  Creates a component that acts as a container. It is the same as a `Eh` instance |# #|line 248|# #|  whose handler function is `container_handler`. |# #|line 249|#
 (defun make_container (&optional  name  owner)
   (declare (ignorable  name  owner))                        #|line 250|#
+
   (let (( eh  (make-instance 'Eh)                           #|line 251|#))
     (declare (ignorable  eh))
     (setf (slot-value  eh 'name)  name)                     #|line 252|#
@@ -731,17 +777,20 @@ x))))
   ) #|  Sends a mevent on the given `port` with `data`, placing it on the output |# #|line 262|# #|  of the given component. |# #|line 263|# #|line 264|#
 (defun send (&optional  eh  port  obj  causingMevent)
   (declare (ignorable  eh  port  obj  causingMevent))       #|line 265|#
+
   (let (( d  (make-instance 'Datum)                         #|line 266|#))
     (declare (ignorable  d))
     (setf (slot-value  d 'v)  obj)                          #|line 267|#
     (setf (slot-value  d 'clone)  #'(lambda (&optional )(funcall (quote obj_clone)   d  #|line 268|#)))
     (setf (slot-value  d 'reclaim)  nil)                    #|line 269|#
+
     (let ((mev (funcall (quote make_mevent)   port  d       #|line 270|#)))
       (declare (ignorable mev))
       (funcall (quote put_output)   eh  mev                 #|line 271|#))) #|line 272|#
   )
 (defun forward (&optional  eh  port  mev)
   (declare (ignorable  eh  port  mev))                      #|line 274|#
+
   (let ((fwdmev (funcall (quote make_mevent)   port (slot-value  mev 'payload)  #|line 275|#)))
     (declare (ignorable fwdmev))
     (funcall (quote put_output)   eh  fwdmev                #|line 276|#)) #|line 277|#
@@ -769,8 +818,10 @@ x))))
 #|  Creates a new leaf component out of a handler function, and a data parameter |# #|line 1|# #|  that will be passed back to your handler when called. |# #|line 2|# #|line 3|#
 (defun make_leaf (&optional  name  owner  instance_data  arg  handler  reset_handler)
   (declare (ignorable  name  owner  instance_data  arg  handler  reset_handler)) #|line 4|#
+
   (let (( eh  (make-instance 'Eh)                           #|line 5|#))
     (declare (ignorable  eh))
+
     (let (( nm  ""))
       (declare (ignorable  nm))                             #|line 6|#
       (cond
@@ -803,10 +854,13 @@ x))))
 #|  (This used to be called `external` due to historical reasons). This has evolved into 2 kinds of Leaf parts: AOT and JIT (statically generated before runtime, vs. dynamically generated at runtime). If a part name begins with ;:', it is treated specially as a JIT part, else the part is assumed to have been pre-loaded into the register in the regular way.  |# #|line 1|# #|line 2|#
 (defun jit_instantiate (&optional  reg  owner  name  arg)
   (declare (ignorable  reg  owner  name  arg))              #|line 3|#
+
   (let ((name_with_id (funcall (quote gensymbol)   name     #|line 4|#)))
     (declare (ignorable name_with_id))
+
     (let (( inst (funcall (quote make_leaf)   name_with_id  owner  nil  arg  #'handle_jit  nil  #|line 5|#)))
       (declare (ignorable  inst))
+
       (let (( firstc (nth  1  name)))
         (declare (ignorable  firstc))                       #|line 6|#
         (cond
@@ -818,8 +872,10 @@ x))))
   )
 (defun handle_jit (&optional  eh  mev)
   (declare (ignorable  eh  mev))                            #|line 14|#
+
   (let ((s (slot-value  eh 'arg)))
     (declare (ignorable s))                                 #|line 15|#
+
     (let (( firstc (nth  1  s)))
       (declare (ignorable  firstc))                         #|line 16|#
       (cond
@@ -836,24 +892,32 @@ x))))
   )
 (defun probe_handler (&optional  eh  tag  mev)
   (declare (ignorable  eh  tag  mev))                       #|line 27|#
+
   (let ((s (slot-value (slot-value  mev 'payload) 'v)))
     (declare (ignorable s))                                 #|line 28|#
     (live_update  "Info"  (concatenate 'string  "  @"  (concatenate 'string (format nil "~a"  ticktime)  (concatenate 'string  "  "  (concatenate 'string  "probe "  (concatenate 'string (slot-value  eh 'name)  (concatenate 'string  ": " (format nil "~a"  s)))))))) #|line 36|#) #|line 37|#
   )
 (defun shell_out_handler (&optional  eh  cmd  mev)
   (declare (ignorable  eh  cmd  mev))                       #|line 39|#
+
   (let ((s (slot-value (slot-value  mev 'payload) 'v)))
     (declare (ignorable s))                                 #|line 40|#
+
     (let (( ret  nil))
       (declare (ignorable  ret))                            #|line 41|#
+
       (let (( rc  nil))
         (declare (ignorable  rc))                           #|line 42|#
+
         (let (( stdout  nil))
           (declare (ignorable  stdout))                     #|line 43|#
+
           (let (( stderr  nil))
             (declare (ignorable  stderr))                   #|line 44|#
+
             (let (( command  cmd))
               (declare (ignorable  command))                #|line 45|#
+
               (let (( pbpRoot (uiop:getenv "PBP")           #|line 46|#))
                 (declare (ignorable  pbpRoot))
                 (cond
@@ -881,6 +945,7 @@ x))))
   )                                                         #|line 5|#
 (defun trash_instantiate (&optional  reg  owner  name  template_data  arg)
   (declare (ignorable  reg  owner  name  template_data  arg)) #|line 6|#
+
   (let ((name_with_id (funcall (quote gensymbol)   "trash"  #|line 7|#)))
     (declare (ignorable name_with_id))
     (return-from ⟪functionName⟫ (funcall (quote make_leaf)   name_with_id  owner  nil  ""  #'trash_handler  nil  #|line 8|#))) #|line 9|#
@@ -908,6 +973,7 @@ x))))
   )
 (defun deracer_reset_handler (&optional  eh)
   (declare (ignorable  eh))                                 #|line 30|#
+
   (let (( inst (slot-value  eh 'instance_data)))
     (declare (ignorable  inst))                             #|line 31|#
     (setf (slot-value  inst 'state)  "idle")                #|line 32|#
@@ -915,12 +981,15 @@ x))))
   )
 (defun deracer_instantiate (&optional  reg  owner  name  template_data  arg)
   (declare (ignorable  reg  owner  name  template_data  arg)) #|line 36|#
+
   (let ((name_with_id (funcall (quote gensymbol)   "deracer"  #|line 37|#)))
     (declare (ignorable name_with_id))
+
     (let (( inst  (make-instance 'Deracer_Instance_Data)    #|line 38|#))
       (declare (ignorable  inst))
       (setf (slot-value  inst 'state)  "idle")              #|line 39|#
       (setf (slot-value  inst 'buffer)  (make-instance 'TwoMevents) #|line 40|#)
+
       (let ((eh (funcall (quote make_leaf)   name_with_id  owner  inst  ""  #'deracer_handler  #'deracer_reset_handler  #|line 41|#)))
         (declare (ignorable eh))
         (return-from ⟪functionName⟫  eh)                    #|line 42|#))) #|line 43|#
@@ -933,6 +1002,7 @@ x))))
   )
 (defun deracer_handler (&optional  eh  mev)
   (declare (ignorable  eh  mev))                            #|line 51|#
+
   (let (( inst (slot-value  eh 'instance_data)))
     (declare (ignorable  inst))                             #|line 52|#
     (cond
@@ -978,12 +1048,14 @@ x))))
   )
 (defun low_level_read_text_file_instantiate (&optional  reg  owner  name  template_data  arg)
   (declare (ignorable  reg  owner  name  template_data  arg)) #|line 84|#
+
   (let ((name_with_id (funcall (quote gensymbol)   "Low Level Read Text File"  #|line 85|#)))
     (declare (ignorable name_with_id))
     (return-from ⟪functionName⟫ (funcall (quote make_leaf)   name_with_id  owner  nil  ""  #'low_level_read_text_file_handler  nil  #|line 86|#))) #|line 87|#
   )
 (defun low_level_read_text_file_handler (&optional  eh  mev)
   (declare (ignorable  eh  mev))                            #|line 89|#
+
   (let ((fname (slot-value (slot-value  mev 'payload) 'v)))
     (declare (ignorable fname))                             #|line 90|#
 
@@ -998,6 +1070,7 @@ x))))
   )
 (defun ensure_string_datum_instantiate (&optional  reg  owner  name  template_data  arg)
   (declare (ignorable  reg  owner  name  template_data  arg)) #|line 94|#
+
   (let ((name_with_id (funcall (quote gensymbol)   "Ensure String Datum"  #|line 95|#)))
     (declare (ignorable name_with_id))
     (return-from ⟪functionName⟫ (funcall (quote make_leaf)   name_with_id  owner  nil  ""  #'ensure_string_datum_handler  nil  #|line 96|#))) #|line 97|#
@@ -1009,6 +1082,7 @@ x))))
       (funcall (quote forward)   eh  ""  mev                #|line 101|#)
       )
     (t                                                      #|line 102|#
+
       (let ((emev  (concatenate 'string  "*** ensure: type error (expected a string payload) but got " (slot-value  mev 'payload)) #|line 103|#))
         (declare (ignorable emev))
         (funcall (quote send)   eh  "✗"  emev  mev          #|line 104|#)) #|line 105|#
@@ -1025,14 +1099,17 @@ x))))
   ) #|  temp copy for bootstrap, sends "done“ (error during bootstrap if not wired) |# #|line 116|#
 (defun syncfilewrite_instantiate (&optional  reg  owner  name  template_data  arg)
   (declare (ignorable  reg  owner  name  template_data  arg)) #|line 117|#
+
   (let ((name_with_id (funcall (quote gensymbol)   "syncfilewrite"  #|line 118|#)))
     (declare (ignorable name_with_id))
+
     (let ((inst  (make-instance 'Syncfilewrite_Data)        #|line 119|#))
       (declare (ignorable inst))
       (return-from ⟪functionName⟫ (funcall (quote make_leaf)   name_with_id  owner  inst  ""  #'syncfilewrite_handler  #'syncfilewrite_reset_handler  #|line 120|#)))) #|line 121|#
   )
 (defun syncfilewrite_handler (&optional  eh  mev)
   (declare (ignorable  eh  mev))                            #|line 123|#
+
   (let (( inst (slot-value  eh 'instance_data)))
     (declare (ignorable  inst))                             #|line 124|#
     (cond
@@ -1040,8 +1117,10 @@ x))))
         (setf (slot-value  inst 'filename) (slot-value (slot-value  mev 'payload) 'v)) #|line 126|#
         )
       (( equal    "input" (slot-value  mev 'port))          #|line 127|#
+
         (let ((contents (slot-value (slot-value  mev 'payload) 'v)))
           (declare (ignorable contents))                    #|line 128|#
+
           (let (( f (funcall (quote open)  (slot-value  inst 'filename)  "w"  #|line 129|#)))
             (declare (ignorable  f))
             (cond
@@ -1063,6 +1142,7 @@ x))))
                                                             #|line 144|#
 (defun stringconcat_reset_handler (&optional  eh)
   (declare (ignorable  eh))                                 #|line 145|#
+
   (let (( inst (slot-value  eh 'instance_data)))
     (declare (ignorable  inst))                             #|line 146|#
     (setf (slot-value  inst 'buffer1)  nil)                 #|line 147|#
@@ -1070,14 +1150,17 @@ x))))
   )
 (defun stringconcat_instantiate (&optional  reg  owner  name  template_data  arg)
   (declare (ignorable  reg  owner  name  template_data  arg)) #|line 151|#
+
   (let ((name_with_id (funcall (quote gensymbol)   "stringconcat"  #|line 152|#)))
     (declare (ignorable name_with_id))
+
     (let ((instp  (make-instance 'StringConcat_Instance_Data) #|line 153|#))
       (declare (ignorable instp))
       (return-from ⟪functionName⟫ (funcall (quote make_leaf)   name_with_id  owner  instp  ""  #'stringconcat_handler  #'stringconcat_reset_handler  #|line 154|#)))) #|line 155|#
   )
 (defun stringconcat_handler (&optional  eh  mev)
   (declare (ignorable  eh  mev))                            #|line 157|#
+
   (let (( inst (slot-value  eh 'instance_data)))
     (declare (ignorable  inst))                             #|line 158|#
     (cond
@@ -1101,6 +1184,7 @@ x))))
   (declare (ignorable  eh  inst  mev))                      #|line 173|#
   (cond
     (( and  (not (equal  (slot-value  inst 'buffer1)  nil)) (not (equal  (slot-value  inst 'buffer2)  nil))) #|line 174|#
+
       (let (( concatenated_string  ""))
         (declare (ignorable  concatenated_string))          #|line 175|#
         (cond
@@ -1120,8 +1204,10 @@ x))))
   ) #|  |#                                                  #|line 189|# #|line 190|#
 (defun string_constant_instantiate (&optional  reg  owner  name  template_data  arg)
   (declare (ignorable  reg  owner  name  template_data  arg)) #|line 191|# #|line 192|#
+
   (let ((name_with_id (funcall (quote gensymbol)   "strconst"  #|line 193|#)))
     (declare (ignorable name_with_id))
+
     (let (( s  template_data))
       (declare (ignorable  s))                              #|line 194|#
       (cond
@@ -1132,12 +1218,14 @@ x))))
   )
 (defun string_constant_handler (&optional  eh  mev)
   (declare (ignorable  eh  mev))                            #|line 201|#
+
   (let ((s (slot-value  eh 'instance_data)))
     (declare (ignorable s))                                 #|line 202|#
     (funcall (quote send)   eh  ""  s  mev                  #|line 203|#)) #|line 204|#
   )
 (defun fakepipename_instantiate (&optional  reg  owner  name  template_data  arg)
   (declare (ignorable  reg  owner  name  template_data  arg)) #|line 206|#
+
   (let ((instance_name (funcall (quote gensymbol)   "fakepipe"  #|line 207|#)))
     (declare (ignorable instance_name))
     (return-from ⟪functionName⟫ (funcall (quote make_leaf)   instance_name  owner  nil  ""  #'fakepipename_handler  nil  #|line 208|#))) #|line 209|#
@@ -1156,22 +1244,27 @@ x))))
                                                             #|line 223|#
 (defun switch1star_reset_handler (&optional  eh)
   (declare (ignorable  eh))                                 #|line 224|#
+
   (let (( inst (slot-value  eh 'instance_data)))
     (declare (ignorable  inst))                             #|line 225|#
     (setf  inst  (make-instance 'Switch1star_Instance_Data) #|line 226|#)) #|line 227|#
   )
 (defun switch1star_instantiate (&optional  reg  owner  name  template_data  arg)
   (declare (ignorable  reg  owner  name  template_data  arg)) #|line 229|#
+
   (let ((name_with_id (funcall (quote gensymbol)   "switch1*"  #|line 230|#)))
     (declare (ignorable name_with_id))
+
     (let ((instp  (make-instance 'Switch1star_Instance_Data) #|line 231|#))
       (declare (ignorable instp))
       (return-from ⟪functionName⟫ (funcall (quote make_leaf)   name_with_id  owner  instp  ""  #'switch1star_handler  #'switch1star_reset_handler  #|line 232|#)))) #|line 233|#
   )
 (defun switch1star_handler (&optional  eh  mev)
   (declare (ignorable  eh  mev))                            #|line 235|#
+
   (let (( inst (slot-value  eh 'instance_data)))
     (declare (ignorable  inst))                             #|line 236|#
+
     (let ((whichOutput (slot-value  inst 'state)))
       (declare (ignorable whichOutput))                     #|line 237|#
       (cond
@@ -1206,14 +1299,17 @@ x))))
   )
 (defun strcatstar_instantiate (&optional  reg  owner  name  template_data  arg)
   (declare (ignorable  reg  owner  name  template_data  arg)) #|line 262|#
+
   (let ((name_with_id (funcall (quote gensymbol)   "String Concat *"  #|line 263|#)))
     (declare (ignorable name_with_id))
+
     (let ((instp  (make-instance 'StringAccumulator)        #|line 264|#))
       (declare (ignorable instp))
       (return-from ⟪functionName⟫ (funcall (quote make_leaf)   name_with_id  owner  instp  ""  #'strcatstar_handler  #'strcatstar_reset_handler  #|line 265|#)))) #|line 266|#
   )
 (defun strcatstar_handler (&optional  eh  mev)
   (declare (ignorable  eh  mev))                            #|line 268|#
+
   (let (( accum (slot-value  eh 'instance_data)))
     (declare (ignorable  accum))                            #|line 269|#
     (cond
@@ -1229,18 +1325,23 @@ x))))
   )
 (defun stop_instantiate (&optional  reg  owner  name  template_data  arg)
   (declare (ignorable  reg  owner  name  template_data  arg)) #|line 279|#
+
   (let ((name_with_id (funcall (quote gensymbol)   "Stop"   #|line 280|#)))
     (declare (ignorable name_with_id))
+
     (let ((inst  nil))
       (declare (ignorable inst))                            #|line 281|#
       (return-from ⟪functionName⟫ (funcall (quote make_leaf)   name_with_id  owner  inst  ""  #'stop_handler  nil  #|line 282|#)))) #|line 283|#
   )
 (defun stop_handler (&optional  eh  mev)
   (declare (ignorable  eh  mev))                            #|line 285|#
+
   (let (( inst (slot-value  eh 'instance_data)))
     (declare (ignorable  inst))                             #|line 286|#
+
     (let (( parent (slot-value  eh 'owner)))
       (declare (ignorable  parent))                         #|line 287|#
+
       (let (( s  (concatenate 'string  "   !!! stopping: '"  (concatenate 'string (slot-value  parent 'name)  "'")) #|line 288|#))
         (declare (ignorable  s))
         (format *error-output* "~a~%"  s)                   #|line 289|#
@@ -1283,12 +1384,14 @@ x))))
   )                                                         #|line 19|#
 (defun initialize_component_palette_from_files (&optional  diagram_source_files)
   (declare (ignorable  diagram_source_files))               #|line 20|#
+
   (let (( reg (funcall (quote make_component_registry) )))
     (declare (ignorable  reg))                              #|line 21|#
     (loop for diagram_source in  diagram_source_files
       do
         (progn
           diagram_source                                    #|line 22|#
+
           (let ((all_containers_within_single_file (funcall (quote lnet2internal_from_file)   diagram_source  #|line 23|#)))
             (declare (ignorable all_containers_within_single_file))
             (loop for container in  all_containers_within_single_file
@@ -1303,8 +1406,10 @@ x))))
   )
 (defun initialize_component_palette_from_string (&optional  lnet)
   (declare (ignorable  lnet))                               #|line 32|#
+
   (let (( reg (funcall (quote make_component_registry) )))
     (declare (ignorable  reg))                              #|line 33|#
+
     (let ((all_containers (funcall (quote lnet2internal_from_string)   lnet  #|line 34|#)))
       (declare (ignorable all_containers))
       (loop for container in  all_containers
@@ -1318,22 +1423,27 @@ x))))
   )
 (defun initialize_from_files (&optional  diagram_names)
   (declare (ignorable  diagram_names))                      #|line 41|#
+
   (let ((arg  nil))
     (declare (ignorable arg))                               #|line 42|#
+
     (let ((palette (funcall (quote initialize_component_palette_from_files)   diagram_names  #|line 43|#)))
       (declare (ignorable palette))
       (return-from ⟪functionName⟫ (values  palette (list   diagram_names  arg ))) #|line 44|#)) #|line 45|#
   )
 (defun initialize_from_string (&optional )
   (declare (ignorable ))                                    #|line 47|#
+
   (let ((arg  nil))
     (declare (ignorable arg))                               #|line 48|#
+
     (let ((palette (funcall (quote initialize_component_palette_from_string) )))
       (declare (ignorable palette))                         #|line 49|#
       (return-from ⟪functionName⟫ (values  palette (list   nil  arg ))) #|line 50|#)) #|line 51|#
   )
 (defun start (&optional  arg  part_name  palette  env)
   (declare (ignorable  arg  part_name  palette  env))       #|line 53|#
+
   (let ((part (funcall (quote start_bare)   part_name  palette  env  #|line 54|#)))
     (declare (ignorable part))
     (funcall (quote inject)   part  ""  arg                 #|line 55|#)
@@ -1341,9 +1451,11 @@ x))))
   )
 (defun start_bare (&optional  part_name  palette  env)
   (declare (ignorable  part_name  palette  env))            #|line 59|#
+
   (let ((diagram_names (nth  0  env)))
     (declare (ignorable diagram_names))                     #|line 60|#
     #|  get entrypoint container |#                         #|line 61|#
+
     (let (( part (funcall (quote get_component_instance)   palette  part_name  nil  #|line 62|#)))
       (declare (ignorable  part))
       (cond
@@ -1356,11 +1468,13 @@ x))))
   (declare (ignorable  part  port  payload))                #|line 72|#
   (cond
     ((not  load_errors)                                     #|line 73|#
+
       (let (( d  (make-instance 'Datum)                     #|line 74|#))
         (declare (ignorable  d))
         (setf (slot-value  d 'v)  payload)                  #|line 75|#
         (setf (slot-value  d 'clone)  #'(lambda (&optional )(funcall (quote obj_clone)   d  #|line 76|#)))
         (setf (slot-value  d 'reclaim)  nil)                #|line 77|#
+
         (let (( mev (funcall (quote make_mevent)   port  d  #|line 78|#)))
           (declare (ignorable  mev))
           (funcall (quote inject_mevent)   part  mev        #|line 79|#)))
@@ -1375,6 +1489,7 @@ x))))
   )
 (defun new_datum_bang (&optional )
   (declare (ignorable ))                                    #|line 89|#
+
   (let (( d  (make-instance 'Datum)                         #|line 90|#))
     (declare (ignorable  d))
     (setf (slot-value  d 'v)  "!")                          #|line 91|#

@@ -12,6 +12,7 @@
                                                             #|line 10|#
 (defun mkTemplate (&optional  name  template_data  instantiator)
   (declare (ignorable  name  template_data  instantiator))  #|line 11|#
+
   (let (( templ  (make-instance 'Template)                  #|line 12|#))
     (declare (ignorable  templ))
     (setf (slot-value  templ 'name)  name)                  #|line 13|#
@@ -21,8 +22,10 @@
   )                                                         #|line 19|# #|  convert a little-network to internal form (an object data structure created by json parser) ...  |# #|line 20|# #|  the actual data structure depends on the json parser library used by the target language  |# #|line 21|# #|  the form of the data structure doesn;t matter here, as long as we use lookup operators "@" in this .rt code  |# #|line 22|# #|line 23|# #|  ... by reading the little-net from an external file  |# #|line 24|#
 (defun lnet2internal_from_file (&optional  container_xml)
   (declare (ignorable  container_xml))                      #|line 25|#
+
   (let ((pathname (uiop:getenv "PBPWD")                     #|line 26|#))
     (declare (ignorable pathname))
+
     (let ((filename  container_xml                          #|line 27|#))
       (declare (ignorable filename))
 
@@ -54,6 +57,7 @@
   )
 (defun abstracted_register_component (&optional  reg  template  ok_to_overwrite)
   (declare (ignorable  reg  template  ok_to_overwrite))     #|line 47|#
+
   (let ((name (funcall (quote mangle_name)  (slot-value  template 'name)  #|line 48|#)))
     (declare (ignorable name))
     (cond
@@ -72,12 +76,15 @@
   #|  ":?<string>" is a probe part that is tagged with <string>  |# #|line 60|#
   #|  ":$ <command>" is a shell-out part that sends <command> to the operating system shell  |# #|line 61|#
   #|  ":<string>" else, it's just treated as a string part that produces <string> on its output  |# #|line 62|#
+
   (let ((template_name (funcall (quote mangle_name)   full_name  #|line 63|#)))
     (declare (ignorable template_name))
     (cond
       (( equal    ":"  (string (char  full_name 0)))        #|line 64|#
+
         (let ((instance_name (funcall (quote generate_instance_name)   owner  template_name  #|line 65|#)))
           (declare (ignorable instance_name))
+
           (let ((instance (funcall (quote jit_instantiate)   reg  owner  instance_name  full_name  #|line 66|#)))
             (declare (ignorable instance))
             (return-from ⟪functionName⟫  instance)          #|line 67|#))
@@ -85,6 +92,7 @@
       (t                                                    #|line 68|#
         (cond
           (( dict-in?   template_name (slot-value  reg 'templates)) #|line 69|#
+
             (let ((template (gethash template_name (slot-value  reg 'templates))))
               (declare (ignorable template))                #|line 70|#
               (cond
@@ -93,8 +101,10 @@
                   (return-from ⟪functionName⟫  nil)         #|line 73|#
                   )
                 (t                                          #|line 74|#
+
                   (let ((instance_name (funcall (quote generate_instance_name)   owner  template_name  #|line 75|#)))
                     (declare (ignorable instance_name))
+
                     (let ((instance (funcall (slot-value  template 'instantiator)   reg  owner  instance_name (slot-value  template 'template_data)  ""  #|line 76|#)))
                       (declare (ignorable instance))
                       (return-from ⟪functionName⟫  instance) #|line 77|#)) #|line 78|#
@@ -108,8 +118,10 @@
   )
 (defun generate_instance_name (&optional  owner  template_name)
   (declare (ignorable  owner  template_name))               #|line 86|#
+
   (let ((owner_name  ""))
     (declare (ignorable owner_name))                        #|line 87|#
+
     (let ((instance_name  template_name))
       (declare (ignorable instance_name))                   #|line 88|#
       (cond

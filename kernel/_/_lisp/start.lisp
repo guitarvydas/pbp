@@ -16,12 +16,14 @@
   )                                                         #|line 19|#
 (defun initialize_component_palette_from_files (&optional  diagram_source_files)
   (declare (ignorable  diagram_source_files))               #|line 20|#
+
   (let (( reg (funcall (quote make_component_registry) )))
     (declare (ignorable  reg))                              #|line 21|#
     (loop for diagram_source in  diagram_source_files
       do
         (progn
           diagram_source                                    #|line 22|#
+
           (let ((all_containers_within_single_file (funcall (quote lnet2internal_from_file)   diagram_source  #|line 23|#)))
             (declare (ignorable all_containers_within_single_file))
             (loop for container in  all_containers_within_single_file
@@ -36,8 +38,10 @@
   )
 (defun initialize_component_palette_from_string (&optional  lnet)
   (declare (ignorable  lnet))                               #|line 32|#
+
   (let (( reg (funcall (quote make_component_registry) )))
     (declare (ignorable  reg))                              #|line 33|#
+
     (let ((all_containers (funcall (quote lnet2internal_from_string)   lnet  #|line 34|#)))
       (declare (ignorable all_containers))
       (loop for container in  all_containers
@@ -51,22 +55,27 @@
   )
 (defun initialize_from_files (&optional  diagram_names)
   (declare (ignorable  diagram_names))                      #|line 41|#
+
   (let ((arg  nil))
     (declare (ignorable arg))                               #|line 42|#
+
     (let ((palette (funcall (quote initialize_component_palette_from_files)   diagram_names  #|line 43|#)))
       (declare (ignorable palette))
       (return-from ⟪functionName⟫ (values  palette (list   diagram_names  arg ))) #|line 44|#)) #|line 45|#
   )
 (defun initialize_from_string (&optional )
   (declare (ignorable ))                                    #|line 47|#
+
   (let ((arg  nil))
     (declare (ignorable arg))                               #|line 48|#
+
     (let ((palette (funcall (quote initialize_component_palette_from_string) )))
       (declare (ignorable palette))                         #|line 49|#
       (return-from ⟪functionName⟫ (values  palette (list   nil  arg ))) #|line 50|#)) #|line 51|#
   )
 (defun start (&optional  arg  part_name  palette  env)
   (declare (ignorable  arg  part_name  palette  env))       #|line 53|#
+
   (let ((part (funcall (quote start_bare)   part_name  palette  env  #|line 54|#)))
     (declare (ignorable part))
     (funcall (quote inject)   part  ""  arg                 #|line 55|#)
@@ -74,9 +83,11 @@
   )
 (defun start_bare (&optional  part_name  palette  env)
   (declare (ignorable  part_name  palette  env))            #|line 59|#
+
   (let ((diagram_names (nth  0  env)))
     (declare (ignorable diagram_names))                     #|line 60|#
     #|  get entrypoint container |#                         #|line 61|#
+
     (let (( part (funcall (quote get_component_instance)   palette  part_name  nil  #|line 62|#)))
       (declare (ignorable  part))
       (cond
@@ -89,11 +100,13 @@
   (declare (ignorable  part  port  payload))                #|line 72|#
   (cond
     ((not  load_errors)                                     #|line 73|#
+
       (let (( d  (make-instance 'Datum)                     #|line 74|#))
         (declare (ignorable  d))
         (setf (slot-value  d 'v)  payload)                  #|line 75|#
         (setf (slot-value  d 'clone)  #'(lambda (&optional )(funcall (quote obj_clone)   d  #|line 76|#)))
         (setf (slot-value  d 'reclaim)  nil)                #|line 77|#
+
         (let (( mev (funcall (quote make_mevent)   port  d  #|line 78|#)))
           (declare (ignorable  mev))
           (funcall (quote inject_mevent)   part  mev        #|line 79|#)))
@@ -108,6 +121,7 @@
   )
 (defun new_datum_bang (&optional )
   (declare (ignorable ))                                    #|line 89|#
+
   (let (( d  (make-instance 'Datum)                         #|line 90|#))
     (declare (ignorable  d))
     (setf (slot-value  d 'v)  "!")                          #|line 91|#

@@ -27,6 +27,7 @@
                                                             #|line 38|#
 (defun mkSender (&optional  name  component  port)
   (declare (ignorable  name  component  port))              #|line 39|#
+
   (let (( s  (make-instance 'Sender)                        #|line 40|#))
     (declare (ignorable  s))
     (setf (slot-value  s 'name)  name)                      #|line 41|#
@@ -36,6 +37,7 @@
   )
 (defun mkReceiver (&optional  name  component  port  q)
   (declare (ignorable  name  component  port  q))           #|line 47|#
+
   (let (( r  (make-instance 'Receiver)                      #|line 48|#))
     (declare (ignorable  r))
     (setf (slot-value  r 'name)  name)                      #|line 49|#

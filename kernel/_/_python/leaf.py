@@ -1,7 +1,9 @@
 # Creates a new leaf component out of a handler function, and a data parameter#line 1
 # that will be passed back to your handler when called.#line 2#line 3
 def make_leaf (name,owner,instance_data,arg,handler,reset_handler):#line 4
+
     eh =  Eh ()                                        #line 5
+
     nm =  ""                                           #line 6
     if  None!= owner:                                  #line 7
         nm =  owner.name                               #line 8#line 9

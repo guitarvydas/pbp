@@ -19,8 +19,10 @@
   ) #|  Utility for making a `Mevent`. Used to safely "seed“ mevents |# #|line 23|# #|  entering the very top of a network. |# #|line 24|#
 (defun make_mevent (&optional  port  datum)
   (declare (ignorable  port  datum))                        #|line 25|#
+
   (let ((p (funcall (quote clone_string)   port             #|line 26|#)))
     (declare (ignorable p))
+
     (let (( m  (make-instance 'Mevent)                      #|line 27|#))
       (declare (ignorable  m))
       (setf (slot-value  m 'port)  p)                       #|line 28|#
@@ -29,6 +31,7 @@
   ) #|  Clones a mevent. Primarily used internally for “fanning out“ a mevent to multiple destinations. |# #|line 33|#
 (defun mevent_clone (&optional  mev)
   (declare (ignorable  mev))                                #|line 34|#
+
   (let (( m  (make-instance 'Mevent)                        #|line 35|#))
     (declare (ignorable  m))
     (setf (slot-value  m 'port) (funcall (quote clone_port)  (slot-value  mev 'port)  #|line 36|#))

@@ -2,6 +2,7 @@ def clone_string (s):                                  #line 1
     return  s                                          #line 2#line 3#line 4
                                                        #line 5
 def trash_instantiate (reg,owner,name,template_data,arg):#line 6
+
     name_with_id = gensymbol ( "trash")                #line 7
     return make_leaf ( name_with_id, owner, None, "", trash_handler, None)#line 8#line 9#line 10
 
@@ -24,15 +25,19 @@ def reclaim_Buffers_from_heap (inst):                  #line 26
     pass                                               #line 27#line 28#line 29
 
 def deracer_reset_handler (eh):                        #line 30
+
     inst =  eh.instance_data                           #line 31
     inst.state =  "idle"                               #line 32
     inst.buffer =  TwoMevents ()                       #line 33#line 34#line 35
 
 def deracer_instantiate (reg,owner,name,template_data,arg):#line 36
+
     name_with_id = gensymbol ( "deracer")              #line 37
+
     inst =  Deracer_Instance_Data ()                   #line 38
     inst.state =  "idle"                               #line 39
     inst.buffer =  TwoMevents ()                       #line 40
+
     eh = make_leaf ( name_with_id, owner, inst, "", deracer_handler, deracer_reset_handler)#line 41
     return  eh                                         #line 42#line 43#line 44
 
@@ -42,6 +47,7 @@ def send_firstmev_then_secondmev (eh,inst):            #line 45
     reclaim_Buffers_from_heap ( inst)                  #line 48#line 49#line 50
 
 def deracer_handler (eh,mev):                          #line 51
+
     inst =  eh.instance_data                           #line 52
     if  inst.state ==  "idle":                         #line 53
         if  "1" ==  mev.port:                          #line 54
@@ -70,10 +76,12 @@ def deracer_handler (eh,mev):                          #line 51
         runtime_error ( "bad state for deracer {eh.state}")#line 80#line 81#line 82#line 83
 
 def low_level_read_text_file_instantiate (reg,owner,name,template_data,arg):#line 84
+
     name_with_id = gensymbol ( "Low Level Read Text File")#line 85
     return make_leaf ( name_with_id, owner, None, "", low_level_read_text_file_handler, None)#line 86#line 87#line 88
 
 def low_level_read_text_file_handler (eh,mev):         #line 89
+
     fname =  mev.payload.v                             #line 90
 
     try:
@@ -92,6 +100,7 @@ def low_level_read_text_file_handler (eh,mev):         #line 89
                                                        #line 91#line 92#line 93
 
 def ensure_string_datum_instantiate (reg,owner,name,template_data,arg):#line 94
+
     name_with_id = gensymbol ( "Ensure String Datum")  #line 95
     return make_leaf ( name_with_id, owner, None, "", ensure_string_datum_handler, None)#line 96#line 97#line 98
 
@@ -99,6 +108,7 @@ def ensure_string_datum_handler (eh,mev):              #line 99
     if  "string" ==  mev.payload.kind ():              #line 100
         forward ( eh, "", mev)                         #line 101
     else:                                              #line 102
+
         emev =  str( "*** ensure: type error (expected a string payload) but got ") +  mev.payload #line 103
         send ( eh, "✗", emev, mev)                     #line 104#line 105#line 106#line 107
 
@@ -111,16 +121,21 @@ def syncfilewrite_reset_handler (eh):                  #line 112
 
 # temp copy for bootstrap, sends "done“ (error during bootstrap if not wired)#line 116
 def syncfilewrite_instantiate (reg,owner,name,template_data,arg):#line 117
+
     name_with_id = gensymbol ( "syncfilewrite")        #line 118
+
     inst =  Syncfilewrite_Data ()                      #line 119
     return make_leaf ( name_with_id, owner, inst, "", syncfilewrite_handler, syncfilewrite_reset_handler)#line 120#line 121#line 122
 
 def syncfilewrite_handler (eh,mev):                    #line 123
+
     inst =  eh.instance_data                           #line 124
     if  "filename" ==  mev.port:                       #line 125
         inst.filename =  mev.payload.v                 #line 126
     elif  "input" ==  mev.port:                        #line 127
+
         contents =  mev.payload.v                      #line 128
+
         f = open ( inst.filename, "w")                 #line 129
         if  f!= None:                                  #line 130
             f.write ( mev.payload.v)                   #line 131
@@ -135,16 +150,20 @@ class StringConcat_Instance_Data:
         self.buffer2 =  None                           #line 142#line 143
                                                        #line 144
 def stringconcat_reset_handler (eh):                   #line 145
+
     inst =  eh.instance_data                           #line 146
     inst.buffer1 =  None                               #line 147
     inst.buffer2 =  None                               #line 148#line 149#line 150
 
 def stringconcat_instantiate (reg,owner,name,template_data,arg):#line 151
+
     name_with_id = gensymbol ( "stringconcat")         #line 152
+
     instp =  StringConcat_Instance_Data ()             #line 153
     return make_leaf ( name_with_id, owner, instp, "", stringconcat_handler, stringconcat_reset_handler)#line 154#line 155#line 156
 
 def stringconcat_handler (eh,mev):                     #line 157
+
     inst =  eh.instance_data                           #line 158
     if  "1" ==  mev.port:                              #line 159
         inst.buffer1 = clone_string ( mev.payload.v)   #line 160
@@ -160,6 +179,7 @@ def stringconcat_handler (eh,mev):                     #line 157
 
 def maybe_stringconcat (eh,inst,mev):                  #line 173
     if  inst.buffer1!= None and  inst.buffer2!= None:  #line 174
+
         concatenated_string =  ""                      #line 175
         if  0 == len ( inst.buffer1):                  #line 176
             concatenated_string =  inst.buffer2        #line 177
@@ -174,17 +194,21 @@ def maybe_stringconcat (eh,inst,mev):                  #line 173
 #                                                      #line 189#line 190
 def string_constant_instantiate (reg,owner,name,template_data,arg):#line 191
     global projectRoot                                 #line 192
+
     name_with_id = gensymbol ( "strconst")             #line 193
+
     s =  template_data                                 #line 194
     if  projectRoot!= "":                              #line 195
         s = re.sub ( "_00_",  projectRoot,  s)         #line 196#line 197
     return make_leaf ( name_with_id, owner, s, "", string_constant_handler, None)#line 198#line 199#line 200
 
 def string_constant_handler (eh,mev):                  #line 201
+
     s =  eh.instance_data                              #line 202
     send ( eh, "", s, mev)                             #line 203#line 204#line 205
 
 def fakepipename_instantiate (reg,owner,name,template_data,arg):#line 206
+
     instance_name = gensymbol ( "fakepipe")            #line 207
     return make_leaf ( instance_name, owner, None, "", fakepipename_handler, None)#line 208#line 209#line 210
 
@@ -200,16 +224,21 @@ class Switch1star_Instance_Data:
         self.state =  "1"                              #line 221#line 222
                                                        #line 223
 def switch1star_reset_handler (eh):                    #line 224
+
     inst =  eh.instance_data                           #line 225
     inst =  Switch1star_Instance_Data ()               #line 226#line 227#line 228
 
 def switch1star_instantiate (reg,owner,name,template_data,arg):#line 229
+
     name_with_id = gensymbol ( "switch1*")             #line 230
+
     instp =  Switch1star_Instance_Data ()              #line 231
     return make_leaf ( name_with_id, owner, instp, "", switch1star_handler, switch1star_reset_handler)#line 232#line 233#line 234
 
 def switch1star_handler (eh,mev):                      #line 235
+
     inst =  eh.instance_data                           #line 236
+
     whichOutput =  inst.state                          #line 237
     if  "" ==  mev.port:                               #line 238
         if  "1" ==  whichOutput:                       #line 239
@@ -232,11 +261,14 @@ def strcatstar_reset_handler (eh):                     #line 258
     eh.instance_data =  StringAccumulator ()           #line 259#line 260#line 261
 
 def strcatstar_instantiate (reg,owner,name,template_data,arg):#line 262
+
     name_with_id = gensymbol ( "String Concat *")      #line 263
+
     instp =  StringAccumulator ()                      #line 264
     return make_leaf ( name_with_id, owner, instp, "", strcatstar_handler, strcatstar_reset_handler)#line 265#line 266#line 267
 
 def strcatstar_handler (eh,mev):                       #line 268
+
     accum =  eh.instance_data                          #line 269
     if  "" ==  mev.port:                               #line 270
         accum.s =  str( accum.s) +  mev.payload.v      #line 271
@@ -246,13 +278,18 @@ def strcatstar_handler (eh,mev):                       #line 268
         send ( eh, "✗", "internal error bad mevent for String Concat *", mev)#line 275#line 276#line 277#line 278
 
 def stop_instantiate (reg,owner,name,template_data,arg):#line 279
+
     name_with_id = gensymbol ( "Stop")                 #line 280
+
     inst =  None                                       #line 281
     return make_leaf ( name_with_id, owner, inst, "", stop_handler, None)#line 282#line 283#line 284
 
 def stop_handler (eh,mev):                             #line 285
+
     inst =  eh.instance_data                           #line 286
+
     parent =  eh.owner                                 #line 287
+
     s =  str( "   !!! stopping: '") +  str( parent.name) +  "'"  #line 288
     print ( s, file=sys.stderr)                        #line 289
                                                        #line 290

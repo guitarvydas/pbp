@@ -15,6 +15,7 @@ class Template {
 }
                                                        /* line 10 */
 function mkTemplate (name,template_data,instantiator) {/* line 11 */
+
     let  templ =  new Template ();                     /* line 12 */;
     templ.name =  name;                                /* line 13 */
     templ.template_data =  template_data;              /* line 14 */
@@ -27,7 +28,9 @@ function mkTemplate (name,template_data,instantiator) {/* line 11 */
 /*  the form of the data structure doesn;t matter here, as long as we use lookup operators "@" in this .rt code  *//* line 22 *//* line 23 */
 /*  ... by reading the little-net from an external file  *//* line 24 */
 function lnet2internal_from_file (container_xml) {     /* line 25 */
+
     let pathname = process.env.PBPWD                   /* line 26 */;
+
     let filename =   container_xml                     /* line 27 */;
 
     let jstr = undefined;
@@ -69,6 +72,7 @@ function register_component_allow_overwriting (reg,template) {
 }
 
 function abstracted_register_component (reg,template,ok_to_overwrite) {/* line 47 */
+
     let name = mangle_name ( template.name)            /* line 48 */;
     if ((((((( reg!= null) && ( name))) in ( reg.templates))) && ((!  ok_to_overwrite)))) {/* line 49 */
       load_error ( ( "Component /".toString ()+  ( template.name.toString ()+  "/ already declared".toString ()) .toString ()) )/* line 50 */
@@ -85,21 +89,27 @@ function get_component_instance (reg,full_name,owner) {/* line 58 */
     /*  ":?<string>" is a probe part that is tagged with <string>  *//* line 60 */
     /*  ":$ <command>" is a shell-out part that sends <command> to the operating system shell  *//* line 61 */
     /*  ":<string>" else, it's just treated as a string part that produces <string> on its output  *//* line 62 */
+
     let template_name = mangle_name ( full_name)       /* line 63 */;
     if ( ":" ==   full_name[0] ) {                     /* line 64 */
+
       let instance_name = generate_instance_name ( owner, template_name)/* line 65 */;
+
       let instance = jit_instantiate ( reg, owner, instance_name, full_name)/* line 66 */;
       return  instance;                                /* line 67 */
     }
     else {                                             /* line 68 */
       if ((( template_name) in ( reg.templates))) {    /* line 69 */
+
         let template =  reg.templates [template_name]; /* line 70 */
         if (( template ==  null)) {                    /* line 71 */
           load_error ( ( "Registry Error (A): Can't find component /".toString ()+  ( template_name.toString ()+  "/".toString ()) .toString ()) )/* line 72 */
           return  null;                                /* line 73 */
         }
         else {                                         /* line 74 */
+
           let instance_name = generate_instance_name ( owner, template_name)/* line 75 */;
+
           let instance =  template.instantiator ( reg, owner, instance_name, template.template_data, "")/* line 76 */;
           return  instance;                            /* line 77 *//* line 78 */
         }
@@ -112,7 +122,9 @@ function get_component_instance (reg,full_name,owner) {/* line 58 */
 }
 
 function generate_instance_name (owner,template_name) {/* line 86 */
+
     let owner_name =  "";                              /* line 87 */
+
     let instance_name =  template_name;                /* line 88 */
     if ( null!= owner) {                               /* line 89 */
       owner_name =  owner.name;                        /* line 90 */

@@ -9,6 +9,7 @@ def subscripted_digit (n):                             #line 10
 counter =  0                                           #line 19#line 20
 def gensymbol (s):                                     #line 21
     global counter                                     #line 22
+
     name_with_id =  str( s) + subscripted_digit ( counter) #line 23
     counter =  counter+ 1                              #line 24
     return  name_with_id                               #line 25#line 26#line 27
