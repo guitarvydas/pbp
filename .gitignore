@@ -13,3 +13,6 @@ __pycache__/
 */junk*
 */temp*
 kernel/_
+kernel/pbplog.txt
+attic/
+*/attic/*
