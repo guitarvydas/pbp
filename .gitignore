@@ -3,9 +3,9 @@ node_modules/
 .DS_Store
 #*
 .#*
-junk*
-tmp*
-temp*
+junk.*
+tmp.*
+temp.*
 attic/
 *.bkp
 _.py
