@@ -19,9 +19,5 @@ for i in $NTYLIST; do
     cat "_/_lisp/$i.lisp" >> new_kernel0d.lisp
 done
 
-for i in $TYLIST; do
-    cat "_/_c/$i.c" >> new_kernel0d.c
-done
-
 rm -f out.*
 

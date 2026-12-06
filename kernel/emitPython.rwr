@@ -15,7 +15,7 @@ kw [ s] = ‛«s»’
 Defvar [ __ lval _eq e line?] = ‛\n«lval» = «e»«line»’
 Defconst [ __ lval _eq e line?] = ‛\n«lval» = «e»«line»’
 Defn [ _4 ident Formals StatementBlock line?] = ‛\ndef «ident» «Formals»:«StatementBlock»«line»\n’
-Defobj [ _defobj ident Formals line1? lb line2? init+ rb line3?] = ‛\nclass «ident»:⤷\ndef __init__ (self,«Formals»):«line1»⤷«line2»«init»«line3»⤶⤶\n’
+Defobj [ _defobj ident line1? lb line2? init+ rb line3?] = ‛\nclass «ident»:⤷\ndef __init__ (self):«line1»⤷«line2»«init»«line3»⤶⤶\n’
 Import [ _10 ident line?] = ‛\nimport «ident»«line»’
 StatementBlock [ line1? lb line2? Statement     line3? rb  line4?] = ‛«line1»«line2»⤷«Statement»«line3»«line4»⤶’
 
@@ -173,7 +173,7 @@ ExternalPhrase_getPbpRoot [_octothorpe _ lp rp] = ‛os.getenv('PBP', '<none>')�
 ExternalPhrase_getWD [_octothorpe _ lp rp] = ‛os.getenv('PBPWD', '<none>')’
 
 ExternalPhrase_showStepping [_octothorpe _ lp rp] = ‛ ("PBPSTEPPING" in os.environ) ’
-ExternalPhrase_showCommand [_octothorpe _ lp rp] = ‛ ("PBPSHELLUT" in os.environ) ’
+ExternalPhrase_showCommand [_octothorpe _ lp rp] = ‛ ("PBPSHELLOUT" in os.environ) ’
 
 ExternalPhrase_unrecognized [_octothorpe ident lp stuff* rp] = ‛«_octothorpe» «ident» ⎝ error - unrecognized external (with given arguments) ⎠ «lp»«stuff»«rp» ’
 
@@ -258,7 +258,6 @@ Lval [ Exp ] = ‛«Exp»’
 keyword [ _144] = ‛«_144»’
 Formals_noformals [ _148 _149] =‛«_148»«_149»’
 Formals_withformals [ _150 FormalComma* _151] =‛«_150»«FormalComma»«_151»’
-ObjFormals_noformals [ _148 _149] =‛’
 LambdaFormals_noformals [ _148 _149] =‛’
 LambdaFormals_withformals [ _150 FormalComma* _151] =‛«FormalComma»’
 Formal [ ident] = ‛«ident»’
