@@ -9,10 +9,10 @@ tmp*
 _.py
 __pycache__/
 .obsidian/
-*/.obsidian/
+**/.obsidian/
 */junk*
 */temp*
-kernel/_
+**/kernel/_
 kernel/pbplog.txt
 attic/
-*/attic/*
+**/attic/
