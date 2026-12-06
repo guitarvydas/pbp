@@ -12,7 +12,7 @@ __pycache__/
 **/.obsidian/
 */junk*
 */temp*
-**/kernel/_
+**/_/
 kernel/pbplog.txt
 attic/
 **/attic/
