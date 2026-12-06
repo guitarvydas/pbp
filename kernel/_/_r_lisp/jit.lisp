@@ -12,7 +12,7 @@
             #|  probes get to go to the front of the line  |# #|line 8|#
             (setf (slot-value  inst 'special)  t)           #|line 9|# #|line 10|#
             ))
-        (return-from jit_instantiate  inst)                 #|line 11|#))) #|line 12|#
+        (return-from ⟪functionName⟫  inst)                  #|line 11|#))) #|line 12|#
   )
 (defun handle_jit (&optional  eh  mev)
   (declare (ignorable  eh  mev))                            #|line 14|#

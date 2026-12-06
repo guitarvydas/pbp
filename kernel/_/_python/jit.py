@@ -33,7 +33,7 @@ def shell_out_handler (eh,cmd,mev):                    #line 39
     pbpRoot = os.getenv('PBP', '<none>')               #line 46
     if  pbpRoot!= "":                                  #line 47
         command = re.sub ( "_/",  str( pbpRoot) +  "/" ,  command)#line 50#line 51
-    if ( ("PBPSHELLUT" in os.environ) ):               #line 52
+    if ( ("PBPSHELLOUT" in os.environ) ):              #line 52
         print ( str( "- --- shell-out: ") +  command , file=sys.stderr)#line 53
                                                        #line 54#line 55
 

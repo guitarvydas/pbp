@@ -17,7 +17,7 @@
     (setf (slot-value  templ 'name)  name)                  #|line 13|#
     (setf (slot-value  templ 'template_data)  template_data) #|line 14|#
     (setf (slot-value  templ 'instantiator)  instantiator)  #|line 15|#
-    (return-from mkTemplate  templ)                         #|line 16|#) #|line 17|#
+    (return-from ⟪functionName⟫  templ)                     #|line 16|#) #|line 17|#
   )                                                         #|line 19|# #|  convert a little-network to internal form (an object data structure created by json parser) ...  |# #|line 20|# #|  the actual data structure depends on the json parser library used by the target language  |# #|line 21|# #|  the form of the data structure doesn;t matter here, as long as we use lookup operators "@" in this .rt code  |# #|line 22|# #|line 23|# #|  ... by reading the little-net from an external file  |# #|line 24|#
 (defun lnet2internal_from_file (&optional  container_xml)
   (declare (ignorable  container_xml))                      #|line 25|#
@@ -42,15 +42,15 @@
   )
 (defun make_component_registry (&optional )
   (declare (ignorable ))                                    #|line 40|#
-  (return-from make_component_registry  (make-instance 'Component_Registry) #|line 41|#) #|line 42|#
+  (return-from ⟪functionName⟫  (make-instance 'Component_Registry) #|line 41|#) #|line 42|#
   )
 (defun register_component (&optional  reg  template)
   (declare (ignorable  reg  template))
-  (return-from register_component (funcall (quote abstracted_register_component)   reg  template  nil )) #|line 44|#
+  (return-from ⟪functionName⟫ (funcall (quote abstracted_register_component)   reg  template  nil )) #|line 44|#
   )
 (defun register_component_allow_overwriting (&optional  reg  template)
   (declare (ignorable  reg  template))
-  (return-from register_component_allow_overwriting (funcall (quote abstracted_register_component)   reg  template  t )) #|line 45|#
+  (return-from ⟪functionName⟫ (funcall (quote abstracted_register_component)   reg  template  t )) #|line 45|#
   )
 (defun abstracted_register_component (&optional  reg  template  ok_to_overwrite)
   (declare (ignorable  reg  template  ok_to_overwrite))     #|line 47|#
@@ -59,11 +59,11 @@
     (cond
       (( and  ( dict-in?  ( and  (not (equal   reg  nil))  name) (slot-value  reg 'templates)) (not  ok_to_overwrite)) #|line 49|#
         (funcall (quote load_error)   (concatenate 'string  "Component /"  (concatenate 'string (slot-value  template 'name)  "/ already declared"))  #|line 50|#)
-        (return-from abstracted_register_component  reg)    #|line 51|#
+        (return-from ⟪functionName⟫  reg)                   #|line 51|#
         )
       (t                                                    #|line 52|#
         (setf (gethash name (slot-value  reg 'templates))  template) #|line 53|#
-        (return-from abstracted_register_component  reg)    #|line 54|# #|line 55|#
+        (return-from ⟪functionName⟫  reg)                   #|line 54|# #|line 55|#
         )))                                                 #|line 56|#
   )
 (defun get_component_instance (&optional  reg  full_name  owner)
@@ -80,7 +80,7 @@
           (declare (ignorable instance_name))
           (let ((instance (funcall (quote jit_instantiate)   reg  owner  instance_name  full_name  #|line 66|#)))
             (declare (ignorable instance))
-            (return-from get_component_instance  instance)  #|line 67|#))
+            (return-from ⟪functionName⟫  instance)          #|line 67|#))
         )
       (t                                                    #|line 68|#
         (cond
@@ -90,19 +90,19 @@
               (cond
                 (( equal    template  nil)                  #|line 71|#
                   (funcall (quote load_error)   (concatenate 'string  "Registry Error (A): Can't find component /"  (concatenate 'string  template_name  "/"))  #|line 72|#)
-                  (return-from get_component_instance  nil) #|line 73|#
+                  (return-from ⟪functionName⟫  nil)         #|line 73|#
                   )
                 (t                                          #|line 74|#
                   (let ((instance_name (funcall (quote generate_instance_name)   owner  template_name  #|line 75|#)))
                     (declare (ignorable instance_name))
                     (let ((instance (funcall (slot-value  template 'instantiator)   reg  owner  instance_name (slot-value  template 'template_data)  ""  #|line 76|#)))
                       (declare (ignorable instance))
-                      (return-from get_component_instance  instance) #|line 77|#)) #|line 78|#
+                      (return-from ⟪functionName⟫  instance) #|line 77|#)) #|line 78|#
                   )))
             )
           (t                                                #|line 79|#
             (funcall (quote load_error)   (concatenate 'string  "Registry Error (B): Can't find component /"  (concatenate 'string  template_name  "/"))  #|line 80|#)
-            (return-from get_component_instance  nil)       #|line 81|# #|line 82|#
+            (return-from ⟪functionName⟫  nil)               #|line 81|# #|line 82|#
             ))                                              #|line 83|#
         )))                                                 #|line 84|#
   )
@@ -120,10 +120,10 @@
         (t                                                  #|line 92|#
           (setf  instance_name  template_name)              #|line 93|# #|line 94|#
           ))
-      (return-from generate_instance_name  instance_name)   #|line 95|#)) #|line 96|#
+      (return-from ⟪functionName⟫  instance_name)           #|line 95|#)) #|line 96|#
   )
 (defun mangle_name (&optional  s)
   (declare (ignorable  s))                                  #|line 98|#
   #|  trim name to remove code from Container component names _ deferred until later (or never) |# #|line 99|#
-  (return-from mangle_name  s)                              #|line 100|# #|line 101|#
+  (return-from ⟪functionName⟫  s)                           #|line 100|# #|line 101|#
   )

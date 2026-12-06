@@ -18,7 +18,7 @@
       (setf (slot-value  eh 'instance_data)  instance_data) #|line 16|#
       (setf (slot-value  eh 'arg)  arg)                     #|line 17|#
       (setf (slot-value  eh 'state)  "idle")                #|line 18|#
-      (return-from make_leaf  eh)                           #|line 19|#)) #|line 20|#
+      (return-from ⟪functionName⟫  eh)                      #|line 19|#)) #|line 20|#
   ) #|  Reset Leaf part to a known, idle state. Hit the big red button.  |# #|line 22|#
 (defun leaf_reset (&optional  part)
   (declare (ignorable  part))                               #|line 23|#
