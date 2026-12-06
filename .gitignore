@@ -6,7 +6,6 @@ node_modules/
 junk*
 tmp*
 temp*
-kernel/pbplog.txt
 attic/
 *.bkp
 _.py
