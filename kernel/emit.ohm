@@ -1,6 +1,6 @@
 emit {
 
-  Main = ParaMark TopLevel+
+  Main = TopLevel+
   TopLevel =
     | Defvar -- defvar
     | Defconst -- defconst
@@ -288,5 +288,4 @@ emit {
   line = "⎩" (~"⎩" ~"⎭" any)* "⎭"
 
   Comma = line? "," line?
-  ParaMark = "¶"
 }
