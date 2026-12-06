@@ -18,7 +18,7 @@
             (t                                              #|line 11|#
               (setf (slot-value  connector 'receiver) (funcall (quote mkReceiver)  (slot-value  target_component 'name)  target_component (gethash  "target_port"  proto_conn) (slot-value  target_component 'inq)  #|line 12|#)) #|line 13|#
               ))
-          (return-from create_down_connector  connector)    #|line 14|#)))) #|line 15|#
+          (return-from ⟪functionName⟫  connector)           #|line 14|#)))) #|line 15|#
   )
 (defun create_across_connector (&optional  container  proto_conn  connectors  children_by_id)
   (declare (ignorable  container  proto_conn  connectors  children_by_id)) #|line 17|#
@@ -43,7 +43,7 @@
                 (setf (slot-value  connector 'receiver) (funcall (quote mkReceiver)  (slot-value  target_component 'name)  target_component (gethash  "target_port"  proto_conn) (slot-value  target_component 'inq)  #|line 29|#)) #|line 30|#
                 ))                                          #|line 31|#
             ))
-        (return-from create_across_connector  connector)    #|line 32|#))) #|line 33|#
+        (return-from ⟪functionName⟫  connector)             #|line 32|#))) #|line 33|#
   )
 (defun create_up_connector (&optional  container  proto_conn  connectors  children_by_id)
   (declare (ignorable  container  proto_conn  connectors  children_by_id)) #|line 35|#
@@ -60,7 +60,7 @@
           (setf (slot-value  connector 'sender) (funcall (quote mkSender)  (slot-value  source_component 'name)  source_component (gethash  "source_port"  proto_conn)  #|line 42|#))
           (setf (slot-value  connector 'receiver) (funcall (quote mkReceiver)  (slot-value  container 'name)  container (gethash  "target_port"  proto_conn) (slot-value  container 'outq)  #|line 43|#)) #|line 44|#
           ))
-      (return-from create_up_connector  connector)          #|line 45|#)) #|line 46|#
+      (return-from ⟪functionName⟫  connector)               #|line 45|#)) #|line 46|#
   )
 (defun create_through_connector (&optional  container  proto_conn  connectors  children_by_id)
   (declare (ignorable  container  proto_conn  connectors  children_by_id)) #|line 48|#
@@ -69,7 +69,7 @@
     (setf (slot-value  connector 'direction)  "through")    #|line 50|#
     (setf (slot-value  connector 'sender) (funcall (quote mkSender)  (slot-value  container 'name)  container (gethash  "source_port"  proto_conn)  #|line 51|#))
     (setf (slot-value  connector 'receiver) (funcall (quote mkReceiver)  (slot-value  container 'name)  container (gethash  "target_port"  proto_conn) (slot-value  container 'outq)  #|line 52|#))
-    (return-from create_through_connector  connector)       #|line 53|#) #|line 54|#
+    (return-from ⟪functionName⟫  connector)                 #|line 53|#) #|line 54|#
   )                                                         #|line 56|#
 (defun container_instantiator (&optional  reg  owner  container_name  desc  arg)
   (declare (ignorable  reg  owner  container_name  desc  arg)) #|line 57|# #|line 58|#
@@ -116,7 +116,7 @@
                       )))                                   #|line 84|#
                 ))
           (setf (slot-value  container 'connections)  connectors) #|line 85|#
-          (return-from container_instantiator  container)   #|line 86|#)))) #|line 87|#
+          (return-from ⟪functionName⟫  container)           #|line 86|#)))) #|line 87|#
   ) #|  The default handler for container components. |#    #|line 89|#
 (defun container_handler (&optional  container  mevent)
   (declare (ignorable  container  mevent))                  #|line 90|#
@@ -154,7 +154,7 @@
     (declare (ignorable same_components))                   #|line 113|#
     (let ((same_ports ( equal   (slot-value  s1 'port) (slot-value  s2 'port))))
       (declare (ignorable same_ports))                      #|line 114|#
-      (return-from sender_eq ( and   same_components  same_ports)) #|line 115|#)) #|line 116|#
+      (return-from ⟪functionName⟫ ( and   same_components  same_ports)) #|line 115|#)) #|line 116|#
   ) #|  Delivers the given mevent to the receiver of this connector. |# #|line 118|# #|line 119|#
 (defun deposit (&optional  parent  conn  mevent)
   (declare (ignorable  parent  conn  mevent))               #|line 120|#
@@ -167,7 +167,7 @@
   (let ((tick_mev (funcall (quote make_mevent)   "." (funcall (quote new_datum_bang) )  #|line 126|#)))
     (declare (ignorable tick_mev))
     (funcall (quote push_mevent)   parent  eh (slot-value  eh 'inq)  tick_mev  #|line 127|#)
-    (return-from force_tick  tick_mev)                      #|line 128|#) #|line 129|#
+    (return-from ⟪functionName⟫  tick_mev)                  #|line 128|#) #|line 129|#
   )
 (defun push_mevent (&optional  parent  receiver  inq  m)
   (declare (ignorable  parent  receiver  inq  m))           #|line 131|#
@@ -183,7 +183,7 @@
 (defun is_self (&optional  child  container)
   (declare (ignorable  child  container))                   #|line 141|#
   #|  in an earlier version “self“ was denoted as ϕ |#      #|line 142|#
-  (return-from is_self ( equal    child  container))        #|line 143|# #|line 144|#
+  (return-from ⟪functionName⟫ ( equal    child  container)) #|line 143|# #|line 144|#
   )
 (defun step_child_once (&optional  child  mev)
   (declare (ignorable  child  mev))                         #|line 146|#
@@ -258,7 +258,7 @@
   )
 (defun is_tick (&optional  mev)
   (declare (ignorable  mev))                                #|line 200|#
-  (return-from is_tick ( equal    "." (slot-value  mev 'port))
+  (return-from ⟪functionName⟫ ( equal    "." (slot-value  mev 'port))
     #|  assume that any mevent that is sent to port "." is a tick  |# #|line 201|#) #|line 202|#
   ) #|  Routes a single mevent to all matching destinations, according to |# #|line 204|# #|  the container's connection network. |# #|line 205|# #|line 206|#
 (defun route (&optional  container  from_component  mevent)
@@ -310,14 +310,14 @@
         child                                               #|line 235|#
         (cond
           ((funcall (quote child_is_ready)   child )        #|line 236|#
-            (return-from any_child_ready  t)                #|line 237|# #|line 238|#
+            (return-from ⟪functionName⟫  t)                 #|line 237|# #|line 238|#
             ))                                              #|line 239|#
         ))
-  (return-from any_child_ready  nil)                        #|line 240|# #|line 241|#
+  (return-from ⟪functionName⟫  nil)                         #|line 240|# #|line 241|#
   )
 (defun child_is_ready (&optional  eh)
   (declare (ignorable  eh))                                 #|line 243|#
-  (return-from child_is_ready ( or  ( or  ( or  (not (empty? (slot-value  eh 'outq))) (not (empty? (slot-value  eh 'inq)))) (not (equal  (slot-value  eh 'state)  "idle"))) (funcall (quote any_child_ready)   eh ))) #|line 244|# #|line 245|#
+  (return-from ⟪functionName⟫ ( or  ( or  ( or  (not (empty? (slot-value  eh 'outq))) (not (empty? (slot-value  eh 'inq)))) (not (equal  (slot-value  eh 'state)  "idle"))) (funcall (quote any_child_ready)   eh ))) #|line 244|# #|line 245|#
   )                                                         #|line 247|# #|  Creates a component that acts as a container. It is the same as a `Eh` instance |# #|line 248|# #|  whose handler function is `container_handler`. |# #|line 249|#
 (defun make_container (&optional  name  owner)
   (declare (ignorable  name  owner))                        #|line 250|#
@@ -330,7 +330,7 @@
     (setf (slot-value  eh 'reset)  #'container_reset)       #|line 256|#
     (setf (slot-value  eh 'state)  "idle")                  #|line 257|#
     (setf (slot-value  eh 'kind)  "container")              #|line 258|#
-    (return-from make_container  eh)                        #|line 259|#) #|line 260|#
+    (return-from ⟪functionName⟫  eh)                        #|line 259|#) #|line 260|#
   ) #|  Sends a mevent on the given `port` with `data`, placing it on the output |# #|line 262|# #|  of the given component. |# #|line 263|# #|line 264|#
 (defun send (&optional  eh  port  obj  causingMevent)
   (declare (ignorable  eh  port  obj  causingMevent))       #|line 265|#
@@ -367,5 +367,5 @@
   )
 (defun obj_clone (&optional  obj)
   (declare (ignorable  obj))                                #|line 295|#
-  (return-from obj_clone  obj)                              #|line 296|# #|line 297|#
+  (return-from ⟪functionName⟫  obj)                         #|line 296|# #|line 297|#
   )

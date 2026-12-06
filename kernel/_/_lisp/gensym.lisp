@@ -3,10 +3,10 @@
   (declare (ignorable  n))                                  #|line 10|# #|line 11|#
   (cond
     (( and  ( >=   n  0) ( <=   n  29))                     #|line 12|#
-      (return-from subscripted_digit (nth  n  digits))      #|line 13|#
+      (return-from ⟪functionName⟫ (nth  n  digits))         #|line 13|#
       )
     (t                                                      #|line 14|#
-      (return-from subscripted_digit  (concatenate 'string  "₊" (format nil "~a"  n)) #|line 15|#) #|line 16|#
+      (return-from ⟪functionName⟫  (concatenate 'string  "₊" (format nil "~a"  n)) #|line 15|#) #|line 16|#
       ))                                                    #|line 17|#
   )
 (defparameter  counter  0)                                  #|line 19|# #|line 20|#
@@ -15,5 +15,5 @@
   (let ((name_with_id  (concatenate 'string  s (funcall (quote subscripted_digit)   counter )) #|line 23|#))
     (declare (ignorable name_with_id))
     (setf  counter (+  counter  1))                         #|line 24|#
-    (return-from gensymbol  name_with_id)                   #|line 25|#) #|line 26|#
+    (return-from ⟪functionName⟫  name_with_id)              #|line 25|#) #|line 26|#
   )

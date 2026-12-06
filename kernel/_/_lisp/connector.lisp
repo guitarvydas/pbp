@@ -32,7 +32,7 @@
     (setf (slot-value  s 'name)  name)                      #|line 41|#
     (setf (slot-value  s 'component)  component)            #|line 42|#
     (setf (slot-value  s 'port)  port)                      #|line 43|#
-    (return-from mkSender  s)                               #|line 44|#) #|line 45|#
+    (return-from ⟪functionName⟫  s)                         #|line 44|#) #|line 45|#
   )
 (defun mkReceiver (&optional  name  component  port  q)
   (declare (ignorable  name  component  port  q))           #|line 47|#
@@ -43,5 +43,5 @@
     (setf (slot-value  r 'port)  port)                      #|line 51|#
     #|  We need a way to determine which queue to target. "Down" and "Across" go to inq, "Up" and "Through" go to outq. |# #|line 52|#
     (setf (slot-value  r 'queue)  q)                        #|line 53|#
-    (return-from mkReceiver  r)                             #|line 54|#) #|line 55|#
+    (return-from ⟪functionName⟫  r)                         #|line 54|#) #|line 55|#
   )

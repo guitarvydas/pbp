@@ -10,13 +10,13 @@ def trash_handler (eh,mev):                            #line 11
     pass                                               #line 13#line 14
 
 class TwoMevents:
-    def __init__ (self,):                              #line 15
+    def __init__ (self):                               #line 15
         self.firstmev =  None                          #line 16
         self.secondmev =  None                         #line 17#line 18
                                                        #line 19
 # Deracer_States :: enum { idle, waitingForFirstmev, waitingForSecondmev }#line 20
 class Deracer_Instance_Data:
-    def __init__ (self,):                              #line 21
+    def __init__ (self):                               #line 21
         self.state =  None                             #line 22
         self.buffer =  None                            #line 23#line 24
                                                        #line 25
@@ -103,7 +103,7 @@ def ensure_string_datum_handler (eh,mev):              #line 99
         send ( eh, "✗", emev, mev)                     #line 104#line 105#line 106#line 107
 
 class Syncfilewrite_Data:
-    def __init__ (self,):                              #line 108
+    def __init__ (self):                               #line 108
         self.filename =  ""                            #line 109#line 110
                                                        #line 111
 def syncfilewrite_reset_handler (eh):                  #line 112
@@ -130,7 +130,7 @@ def syncfilewrite_handler (eh,mev):                    #line 123
             send ( eh, "✗", str( "open error on file ") +  inst.filename , mev)#line 135#line 136#line 137#line 138#line 139
 
 class StringConcat_Instance_Data:
-    def __init__ (self,):                              #line 140
+    def __init__ (self):                               #line 140
         self.buffer1 =  None                           #line 141
         self.buffer2 =  None                           #line 142#line 143
                                                        #line 144
@@ -196,7 +196,7 @@ def fakepipename_handler (eh,mev):                     #line 213
     send ( eh, "", str( "/tmp/fakepipe") +  rand , mev)#line 216#line 217#line 218
                                                        #line 219
 class Switch1star_Instance_Data:
-    def __init__ (self,):                              #line 220
+    def __init__ (self):                               #line 220
         self.state =  "1"                              #line 221#line 222
                                                        #line 223
 def switch1star_reset_handler (eh):                    #line 224
@@ -225,7 +225,7 @@ def switch1star_handler (eh,mev):                      #line 235
         send ( eh, "✗", "internal error bad mevent for switch1*", mev)#line 250#line 251#line 252#line 253
 
 class StringAccumulator:
-    def __init__ (self,):                              #line 254
+    def __init__ (self):                               #line 254
         self.s =  ""                                   #line 255#line 256
                                                        #line 257
 def strcatstar_reset_handler (eh):                     #line 258

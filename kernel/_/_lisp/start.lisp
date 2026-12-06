@@ -32,7 +32,7 @@
                   )))                                       #|line 27|#
           ))
     (funcall (quote initialize_stock_components)   reg      #|line 28|#)
-    (return-from initialize_component_palette_from_files  reg) #|line 29|#) #|line 30|#
+    (return-from ⟪functionName⟫  reg)                       #|line 29|#) #|line 30|#
   )
 (defun initialize_component_palette_from_string (&optional  lnet)
   (declare (ignorable  lnet))                               #|line 32|#
@@ -47,7 +47,7 @@
             (funcall (quote register_component)   reg (funcall (quote mkTemplate)  (gethash  "name"  container)  #| container= |# container  #| instantiator= |# #'container_instantiator )  #|line 36|#) #|line 37|#
             ))
       (funcall (quote initialize_stock_components)   reg    #|line 38|#)
-      (return-from initialize_component_palette_from_string  reg) #|line 39|#)) #|line 40|#
+      (return-from ⟪functionName⟫  reg)                     #|line 39|#)) #|line 40|#
   )
 (defun initialize_from_files (&optional  diagram_names)
   (declare (ignorable  diagram_names))                      #|line 41|#
@@ -55,7 +55,7 @@
     (declare (ignorable arg))                               #|line 42|#
     (let ((palette (funcall (quote initialize_component_palette_from_files)   diagram_names  #|line 43|#)))
       (declare (ignorable palette))
-      (return-from initialize_from_files (values  palette (list   diagram_names  arg ))) #|line 44|#)) #|line 45|#
+      (return-from ⟪functionName⟫ (values  palette (list   diagram_names  arg ))) #|line 44|#)) #|line 45|#
   )
 (defun initialize_from_string (&optional )
   (declare (ignorable ))                                    #|line 47|#
@@ -63,7 +63,7 @@
     (declare (ignorable arg))                               #|line 48|#
     (let ((palette (funcall (quote initialize_component_palette_from_string) )))
       (declare (ignorable palette))                         #|line 49|#
-      (return-from initialize_from_string (values  palette (list   nil  arg ))) #|line 50|#)) #|line 51|#
+      (return-from ⟪functionName⟫ (values  palette (list   nil  arg ))) #|line 50|#)) #|line 51|#
   )
 (defun start (&optional  arg  part_name  palette  env)
   (declare (ignorable  arg  part_name  palette  env))       #|line 53|#
@@ -83,7 +83,7 @@
         (( equal    nil  part)                              #|line 63|#
           (funcall (quote load_error)   (concatenate 'string  "Couldn;t find container with page name /"  (concatenate 'string  part_name  (concatenate 'string  "/ in files "  (concatenate 'string (format nil "~a"  diagram_names)  " (check tab names, or disable compression?)"))))  #|line 67|#) #|line 68|#
           ))
-      (return-from start_bare  part)                        #|line 69|#)) #|line 70|#
+      (return-from ⟪functionName⟫  part)                    #|line 69|#)) #|line 70|#
   )
 (defun inject (&optional  part  port  payload)
   (declare (ignorable  part  port  payload))                #|line 72|#
@@ -113,5 +113,5 @@
     (setf (slot-value  d 'v)  "!")                          #|line 91|#
     (setf (slot-value  d 'clone)  #'(lambda (&optional )(funcall (quote obj_clone)   d  #|line 92|#)))
     (setf (slot-value  d 'reclaim)  nil)                    #|line 93|#
-    (return-from new_datum_bang  d                          #|line 94|# #|line 95|#))
+    (return-from ⟪functionName⟫  d                          #|line 94|# #|line 95|#))
   )

@@ -49,7 +49,7 @@ def deque_to_json(d):
 # function may want whenever it is invoked again.      #line 13#line 14
 # Eh_States :: enum { idle, active }                   #line 15
 class Eh:
-    def __init__ (self,):                              #line 16
+    def __init__ (self):                               #line 16
         self.name =  ""                                #line 17
         self.inq =  deque ([])                         #line 18
         self.outq =  deque ([])                        #line 19
@@ -83,7 +83,7 @@ def gensymbol (s):                                     #line 21
     return  name_with_id                               #line 25#line 26#line 27
 #line 1
 class Datum:
-    def __init__ (self,):                              #line 2
+    def __init__ (self):                               #line 2
         self.v =  None                                 #line 3
         self.clone =  None                             #line 4
         self.reclaim =  None                           #line 5
@@ -94,7 +94,7 @@ class Datum:
 # `port` refers to the name of the incoming or outgoing port of this component.#line 12
 # `payload` is the data attached to this mevent.       #line 13
 class Mevent:
-    def __init__ (self,):                              #line 14
+    def __init__ (self):                               #line 14
         self.port =  None                              #line 15
         self.payload =  None                           #line 16#line 17
                                                        #line 18
@@ -149,7 +149,7 @@ enumThrough =  3                                       #line 5#line 6#line 7
 # no affect on the default mevent routing system _ it is there for debugging#line 9
 # purposes, or for reading by other tools.             #line 10#line 11
 class Connector:
-    def __init__ (self,):                              #line 12
+    def __init__ (self):                               #line 12
         self.direction =  None # down, across, up, through#line 13
         self.sender =  None                            #line 14
         self.receiver =  None                          #line 15#line 16
@@ -157,7 +157,7 @@ class Connector:
 # `Sender` is used to "pattern match“ which `Receiver` a mevent should go to,#line 18
 # based on component ID (pointer) and port name.       #line 19#line 20
 class Sender:
-    def __init__ (self,):                              #line 21
+    def __init__ (self):                               #line 21
         self.name =  None                              #line 22
         self.component =  None                         #line 23
         self.port =  None                              #line 24#line 25
@@ -165,7 +165,7 @@ class Sender:
 # `Receiver` is a handle to a destination queue, and a `port` name to assign#line 29
 # to incoming mevents to this queue.                   #line 30#line 31
 class Receiver:
-    def __init__ (self,):                              #line 32
+    def __init__ (self):                               #line 32
         self.name =  None                              #line 33
         self.queue =  None                             #line 34
         self.port =  None                              #line 35
@@ -187,11 +187,11 @@ def mkReceiver (name,component,port,q):                #line 47
     r.queue =  q                                       #line 53
     return  r                                          #line 54#line 55
 class Component_Registry:
-    def __init__ (self,):                              #line 1
+    def __init__ (self):                               #line 1
         self.templates = {}                            #line 2#line 3
                                                        #line 4
 class Template:
-    def __init__ (self,):                              #line 5
+    def __init__ (self):                               #line 5
         self.name =  None                              #line 6
         self.container =  None                         #line 7
         self.instantiator =  None                      #line 8#line 9
@@ -596,7 +596,7 @@ def shell_out_handler (eh,cmd,mev):                    #line 39
     pbpRoot = os.getenv('PBP', '<none>')               #line 46
     if  pbpRoot!= "":                                  #line 47
         command = re.sub ( "_/",  str( pbpRoot) +  "/" ,  command)#line 50#line 51
-    if ( ("PBPSHELLUT" in os.environ) ):               #line 52
+    if ( ("PBPSHELLOUT" in os.environ) ):              #line 52
         print ( str( "- --- shell-out: ") +  command , file=sys.stderr)#line 53
                                                        #line 54#line 55
 
@@ -638,13 +638,13 @@ def trash_handler (eh,mev):                            #line 11
     pass                                               #line 13#line 14
 
 class TwoMevents:
-    def __init__ (self,):                              #line 15
+    def __init__ (self):                               #line 15
         self.firstmev =  None                          #line 16
         self.secondmev =  None                         #line 17#line 18
                                                        #line 19
 # Deracer_States :: enum { idle, waitingForFirstmev, waitingForSecondmev }#line 20
 class Deracer_Instance_Data:
-    def __init__ (self,):                              #line 21
+    def __init__ (self):                               #line 21
         self.state =  None                             #line 22
         self.buffer =  None                            #line 23#line 24
                                                        #line 25
@@ -731,7 +731,7 @@ def ensure_string_datum_handler (eh,mev):              #line 99
         send ( eh, "✗", emev, mev)                     #line 104#line 105#line 106#line 107
 
 class Syncfilewrite_Data:
-    def __init__ (self,):                              #line 108
+    def __init__ (self):                               #line 108
         self.filename =  ""                            #line 109#line 110
                                                        #line 111
 def syncfilewrite_reset_handler (eh):                  #line 112
@@ -758,7 +758,7 @@ def syncfilewrite_handler (eh,mev):                    #line 123
             send ( eh, "✗", str( "open error on file ") +  inst.filename , mev)#line 135#line 136#line 137#line 138#line 139
 
 class StringConcat_Instance_Data:
-    def __init__ (self,):                              #line 140
+    def __init__ (self):                               #line 140
         self.buffer1 =  None                           #line 141
         self.buffer2 =  None                           #line 142#line 143
                                                        #line 144
@@ -824,7 +824,7 @@ def fakepipename_handler (eh,mev):                     #line 213
     send ( eh, "", str( "/tmp/fakepipe") +  rand , mev)#line 216#line 217#line 218
                                                        #line 219
 class Switch1star_Instance_Data:
-    def __init__ (self,):                              #line 220
+    def __init__ (self):                               #line 220
         self.state =  "1"                              #line 221#line 222
                                                        #line 223
 def switch1star_reset_handler (eh):                    #line 224
@@ -853,7 +853,7 @@ def switch1star_handler (eh,mev):                      #line 235
         send ( eh, "✗", "internal error bad mevent for switch1*", mev)#line 250#line 251#line 252#line 253
 
 class StringAccumulator:
-    def __init__ (self,):                              #line 254
+    def __init__ (self):                               #line 254
         self.s =  ""                                   #line 255#line 256
                                                        #line 257
 def strcatstar_reset_handler (eh):                     #line 258

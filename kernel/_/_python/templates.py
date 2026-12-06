@@ -1,9 +1,9 @@
 class Component_Registry:
-    def __init__ (self,):                              #line 1
+    def __init__ (self):                               #line 1
         self.templates = {}                            #line 2#line 3
                                                        #line 4
 class Template:
-    def __init__ (self,):                              #line 5
+    def __init__ (self):                               #line 5
         self.name =  None                              #line 6
         self.container =  None                         #line 7
         self.instantiator =  None                      #line 8#line 9
