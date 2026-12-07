@@ -1,7 +1,9 @@
 #!/bin/bash
 
-# defin T2TVERBOSE if you want to trace all .rwr rule enters and exits
+# define T2TVERBOSE if you want to trace all .rwr rule enters and exits
 #export T2TVERBOSE=1
+# define PBPSTEPPING=1 if you want to trace part handling
+#export PBPSTEPPING=1
 
 # @make must export TOOLWD, before calling this script ("@defc")
 export WD="${TOOLWD}" # synonym for TOOLWD, sometimes it makes more sense to think in terms of WD, sometimes in terms of TOOLWD
