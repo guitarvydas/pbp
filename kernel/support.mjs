@@ -33,3 +33,6 @@ function second(s) {
   return s.split('⫶').slice(0, -1).map(item => item.split('◦')[1]).join('');
 }
 
+function pbplog (s) {
+    fs.appendFileSync('./pbplog.txt', s + '\n');
+}
