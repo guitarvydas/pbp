@@ -1,4 +1,5 @@
 #!/bin/bash
+export PBP_ROOT=~/projects/pbp-dev
 # @make must export TOOLWD, before calling this script ("@defc")
 export WD="${TOOLWD}" # synonym for TOOLWD, sometimes it makes more sense to think in terms of WD, sometimes in terms of TOOLWD
 export PBP="${WD}/pbp"
