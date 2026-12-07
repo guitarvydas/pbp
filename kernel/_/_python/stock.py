@@ -191,124 +191,125 @@ def maybe_stringconcat (eh,inst,mev):                  #line 173
         inst.buffer1 =  None                           #line 184
         inst.buffer2 =  None                           #line 185#line 186#line 187#line 188
 
-#                                                      #line 189#line 190
-def string_constant_instantiate (reg,owner,name,template_data,arg):#line 191
-    global projectRoot                                 #line 192
+#                                                      #line 189
+projectRoot =  ""                                      #line 190#line 191
+def string_constant_instantiate (reg,owner,name,template_data,arg):#line 192
+    global projectRoot                                 #line 193
 
-    name_with_id = gensymbol ( "strconst")             #line 193
+    name_with_id = gensymbol ( "strconst")             #line 194
 
-    s =  template_data                                 #line 194
-    if  projectRoot!= "":                              #line 195
-        s = re.sub ( "_00_",  projectRoot,  s)         #line 196#line 197
-    return make_leaf ( name_with_id, owner, s, "", string_constant_handler, None)#line 198#line 199#line 200
+    s =  template_data                                 #line 195
+    if  projectRoot!= "":                              #line 196
+        s = re.sub ( "_00_",  projectRoot,  s)         #line 197#line 198
+    return make_leaf ( name_with_id, owner, s, "", string_constant_handler, None)#line 199#line 200#line 201
 
-def string_constant_handler (eh,mev):                  #line 201
+def string_constant_handler (eh,mev):                  #line 202
 
-    s =  eh.instance_data                              #line 202
-    send ( eh, "", s, mev)                             #line 203#line 204#line 205
+    s =  eh.instance_data                              #line 203
+    send ( eh, "", s, mev)                             #line 204#line 205#line 206
 
-def fakepipename_instantiate (reg,owner,name,template_data,arg):#line 206
+def fakepipename_instantiate (reg,owner,name,template_data,arg):#line 207
 
-    instance_name = gensymbol ( "fakepipe")            #line 207
-    return make_leaf ( instance_name, owner, None, "", fakepipename_handler, None)#line 208#line 209#line 210
+    instance_name = gensymbol ( "fakepipe")            #line 208
+    return make_leaf ( instance_name, owner, None, "", fakepipename_handler, None)#line 209#line 210#line 211
 
-rand =  0                                              #line 211#line 212
-def fakepipename_handler (eh,mev):                     #line 213
-    global rand                                        #line 214
+rand =  0                                              #line 212#line 213
+def fakepipename_handler (eh,mev):                     #line 214
+    global rand                                        #line 215
     rand =  rand+ 1
-    # not very random, but good enough _ ;rand' must be unique within a single run#line 215
-    send ( eh, "", str( "/tmp/fakepipe") +  rand , mev)#line 216#line 217#line 218
-                                                       #line 219
+    # not very random, but good enough _ ;rand' must be unique within a single run#line 216
+    send ( eh, "", str( "/tmp/fakepipe") +  rand , mev)#line 217#line 218#line 219
+                                                       #line 220
 class Switch1star_Instance_Data:
-    def __init__ (self):                               #line 220
-        self.state =  "1"                              #line 221#line 222
-                                                       #line 223
-def switch1star_reset_handler (eh):                    #line 224
+    def __init__ (self):                               #line 221
+        self.state =  "1"                              #line 222#line 223
+                                                       #line 224
+def switch1star_reset_handler (eh):                    #line 225
 
-    inst =  eh.instance_data                           #line 225
-    inst =  Switch1star_Instance_Data ()               #line 226#line 227#line 228
+    inst =  eh.instance_data                           #line 226
+    inst =  Switch1star_Instance_Data ()               #line 227#line 228#line 229
 
-def switch1star_instantiate (reg,owner,name,template_data,arg):#line 229
+def switch1star_instantiate (reg,owner,name,template_data,arg):#line 230
 
-    name_with_id = gensymbol ( "switch1*")             #line 230
+    name_with_id = gensymbol ( "switch1*")             #line 231
 
-    instp =  Switch1star_Instance_Data ()              #line 231
-    return make_leaf ( name_with_id, owner, instp, "", switch1star_handler, switch1star_reset_handler)#line 232#line 233#line 234
+    instp =  Switch1star_Instance_Data ()              #line 232
+    return make_leaf ( name_with_id, owner, instp, "", switch1star_handler, switch1star_reset_handler)#line 233#line 234#line 235
 
-def switch1star_handler (eh,mev):                      #line 235
+def switch1star_handler (eh,mev):                      #line 236
 
-    inst =  eh.instance_data                           #line 236
+    inst =  eh.instance_data                           #line 237
 
-    whichOutput =  inst.state                          #line 237
-    if  "" ==  mev.port:                               #line 238
-        if  "1" ==  whichOutput:                       #line 239
-            forward ( eh, "1", mev)                    #line 240
-            inst.state =  "*"                          #line 241
-        elif  "*" ==  whichOutput:                     #line 242
-            forward ( eh, "*", mev)                    #line 243
-        else:                                          #line 244
-            send ( eh, "✗", "internal error bad state in switch1*", mev)#line 245#line 246
-    elif  "reset" ==  mev.port:                        #line 247
-        inst.state =  "1"                              #line 248
-    else:                                              #line 249
-        send ( eh, "✗", "internal error bad mevent for switch1*", mev)#line 250#line 251#line 252#line 253
+    whichOutput =  inst.state                          #line 238
+    if  "" ==  mev.port:                               #line 239
+        if  "1" ==  whichOutput:                       #line 240
+            forward ( eh, "1", mev)                    #line 241
+            inst.state =  "*"                          #line 242
+        elif  "*" ==  whichOutput:                     #line 243
+            forward ( eh, "*", mev)                    #line 244
+        else:                                          #line 245
+            send ( eh, "✗", "internal error bad state in switch1*", mev)#line 246#line 247
+    elif  "reset" ==  mev.port:                        #line 248
+        inst.state =  "1"                              #line 249
+    else:                                              #line 250
+        send ( eh, "✗", "internal error bad mevent for switch1*", mev)#line 251#line 252#line 253#line 254
 
 class StringAccumulator:
-    def __init__ (self):                               #line 254
-        self.s =  ""                                   #line 255#line 256
-                                                       #line 257
-def strcatstar_reset_handler (eh):                     #line 258
-    eh.instance_data =  StringAccumulator ()           #line 259#line 260#line 261
+    def __init__ (self):                               #line 255
+        self.s =  ""                                   #line 256#line 257
+                                                       #line 258
+def strcatstar_reset_handler (eh):                     #line 259
+    eh.instance_data =  StringAccumulator ()           #line 260#line 261#line 262
 
-def strcatstar_instantiate (reg,owner,name,template_data,arg):#line 262
+def strcatstar_instantiate (reg,owner,name,template_data,arg):#line 263
 
-    name_with_id = gensymbol ( "String Concat *")      #line 263
+    name_with_id = gensymbol ( "String Concat *")      #line 264
 
-    instp =  StringAccumulator ()                      #line 264
-    return make_leaf ( name_with_id, owner, instp, "", strcatstar_handler, strcatstar_reset_handler)#line 265#line 266#line 267
+    instp =  StringAccumulator ()                      #line 265
+    return make_leaf ( name_with_id, owner, instp, "", strcatstar_handler, strcatstar_reset_handler)#line 266#line 267#line 268
 
-def strcatstar_handler (eh,mev):                       #line 268
+def strcatstar_handler (eh,mev):                       #line 269
 
-    accum =  eh.instance_data                          #line 269
-    if  "" ==  mev.port:                               #line 270
-        accum.s =  str( accum.s) +  mev.payload.v      #line 271
-    elif  "fini" ==  mev.port:                         #line 272
-        send ( eh, "", accum.s, mev)                   #line 273
-    else:                                              #line 274
-        send ( eh, "✗", "internal error bad mevent for String Concat *", mev)#line 275#line 276#line 277#line 278
+    accum =  eh.instance_data                          #line 270
+    if  "" ==  mev.port:                               #line 271
+        accum.s =  str( accum.s) +  mev.payload.v      #line 272
+    elif  "fini" ==  mev.port:                         #line 273
+        send ( eh, "", accum.s, mev)                   #line 274
+    else:                                              #line 275
+        send ( eh, "✗", "internal error bad mevent for String Concat *", mev)#line 276#line 277#line 278#line 279
 
-def stop_instantiate (reg,owner,name,template_data,arg):#line 279
+def stop_instantiate (reg,owner,name,template_data,arg):#line 280
 
-    name_with_id = gensymbol ( "Stop")                 #line 280
+    name_with_id = gensymbol ( "Stop")                 #line 281
 
-    inst =  None                                       #line 281
-    return make_leaf ( name_with_id, owner, inst, "", stop_handler, None)#line 282#line 283#line 284
+    inst =  None                                       #line 282
+    return make_leaf ( name_with_id, owner, inst, "", stop_handler, None)#line 283#line 284#line 285
 
-def stop_handler (eh,mev):                             #line 285
+def stop_handler (eh,mev):                             #line 286
 
-    inst =  eh.instance_data                           #line 286
+    inst =  eh.instance_data                           #line 287
 
-    parent =  eh.owner                                 #line 287
+    parent =  eh.owner                                 #line 288
 
-    s =  str( "   !!! stopping: '") +  str( parent.name) +  "'"  #line 288
-    print ( s, file=sys.stderr)                        #line 289
-                                                       #line 290
-    parent.reset ( parent)                             #line 291
-    send ( eh, "", mev.payload.v, mev)                 #line 292#line 293#line 294
+    s =  str( "   !!! stopping: '") +  str( parent.name) +  "'"  #line 289
+    print ( s, file=sys.stderr)                        #line 290
+                                                       #line 291
+    parent.reset ( parent)                             #line 292
+    send ( eh, "", mev.payload.v, mev)                 #line 293#line 294#line 295
 
-# all of the the built_in leaves are listed here       #line 295
-# future: refactor this such that programmers can pick and choose which (lumps of) builtins are used in a specific project#line 296#line 297
-def initialize_stock_components (reg):                 #line 298
-    register_component ( reg,mkTemplate ( "1then2", None, deracer_instantiate))#line 299
-    register_component ( reg,mkTemplate ( "1→2", None, deracer_instantiate))#line 300
-    register_component ( reg,mkTemplate ( "trash", None, trash_instantiate))#line 301
-    register_component ( reg,mkTemplate ( "🗑️", None, trash_instantiate))#line 302
-    register_component ( reg,mkTemplate ( "🚫", None, stop_instantiate))#line 303#line 304#line 305
-    register_component ( reg,mkTemplate ( "Read Text File", None, low_level_read_text_file_instantiate))#line 306
-    register_component ( reg,mkTemplate ( "Ensure String Datum", None, ensure_string_datum_instantiate))#line 307#line 308
-    register_component ( reg,mkTemplate ( "syncfilewrite", None, syncfilewrite_instantiate))#line 309
-    register_component ( reg,mkTemplate ( "String Concat", None, stringconcat_instantiate))#line 310
-    register_component ( reg,mkTemplate ( "switch1*", None, switch1star_instantiate))#line 311
-    register_component ( reg,mkTemplate ( "String Concat *", None, strcatstar_instantiate))#line 312
-    # for fakepipe                                     #line 313
-    register_component ( reg,mkTemplate ( "fakepipename", None, fakepipename_instantiate))#line 314#line 315#line 316
+# all of the the built_in leaves are listed here       #line 296
+# future: refactor this such that programmers can pick and choose which (lumps of) builtins are used in a specific project#line 297#line 298
+def initialize_stock_components (reg):                 #line 299
+    register_component ( reg,mkTemplate ( "1then2", None, deracer_instantiate))#line 300
+    register_component ( reg,mkTemplate ( "1→2", None, deracer_instantiate))#line 301
+    register_component ( reg,mkTemplate ( "trash", None, trash_instantiate))#line 302
+    register_component ( reg,mkTemplate ( "🗑️", None, trash_instantiate))#line 303
+    register_component ( reg,mkTemplate ( "🚫", None, stop_instantiate))#line 304#line 305#line 306
+    register_component ( reg,mkTemplate ( "Read Text File", None, low_level_read_text_file_instantiate))#line 307
+    register_component ( reg,mkTemplate ( "Ensure String Datum", None, ensure_string_datum_instantiate))#line 308#line 309
+    register_component ( reg,mkTemplate ( "syncfilewrite", None, syncfilewrite_instantiate))#line 310
+    register_component ( reg,mkTemplate ( "String Concat", None, stringconcat_instantiate))#line 311
+    register_component ( reg,mkTemplate ( "switch1*", None, switch1star_instantiate))#line 312
+    register_component ( reg,mkTemplate ( "String Concat *", None, strcatstar_instantiate))#line 313
+    # for fakepipe                                     #line 314
+    register_component ( reg,mkTemplate ( "fakepipename", None, fakepipename_instantiate))#line 315#line 316#line 317

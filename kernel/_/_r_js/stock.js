@@ -242,151 +242,152 @@ function maybe_stringconcat (eh,inst,mev) {            /* line 173 */
     }                                                  /* line 187 *//* line 188 */
 }
 
-/*  */                                                 /* line 189 *//* line 190 */
-function string_constant_instantiate (reg,owner,name,template_data,arg) {/* line 191 *//* line 192 */
+/*  */                                                 /* line 189 */
+let  projectRoot =  "";                                /* line 190 *//* line 191 */
+function string_constant_instantiate (reg,owner,name,template_data,arg) {/* line 192 *//* line 193 */
 
-    let name_with_id = gensymbol ( "strconst")         /* line 193 */;
+    let name_with_id = gensymbol ( "strconst")         /* line 194 */;
 
-    let  s =  template_data;                           /* line 194 */
-    if ( projectRoot!= "") {                           /* line 195 */
-      s =  s.replaceAll ( "_00_",  projectRoot)        /* line 196 */;/* line 197 */
+    let  s =  template_data;                           /* line 195 */
+    if ( projectRoot!= "") {                           /* line 196 */
+      s =  s.replaceAll ( "_00_",  projectRoot)        /* line 197 */;/* line 198 */
     }
-    return make_leaf ( name_with_id, owner, s, "", string_constant_handler, null)/* line 198 */;/* line 199 *//* line 200 */
+    return make_leaf ( name_with_id, owner, s, "", string_constant_handler, null)/* line 199 */;/* line 200 *//* line 201 */
 }
 
-function string_constant_handler (eh,mev) {            /* line 201 */
+function string_constant_handler (eh,mev) {            /* line 202 */
 
-    let s =  eh.instance_data;                         /* line 202 */
-    send ( eh, "", s, mev)                             /* line 203 *//* line 204 *//* line 205 */
+    let s =  eh.instance_data;                         /* line 203 */
+    send ( eh, "", s, mev)                             /* line 204 *//* line 205 *//* line 206 */
 }
 
-function fakepipename_instantiate (reg,owner,name,template_data,arg) {/* line 206 */
+function fakepipename_instantiate (reg,owner,name,template_data,arg) {/* line 207 */
 
-    let instance_name = gensymbol ( "fakepipe")        /* line 207 */;
-    return make_leaf ( instance_name, owner, null, "", fakepipename_handler, null)/* line 208 */;/* line 209 *//* line 210 */
+    let instance_name = gensymbol ( "fakepipe")        /* line 208 */;
+    return make_leaf ( instance_name, owner, null, "", fakepipename_handler, null)/* line 209 */;/* line 210 *//* line 211 */
 }
 
-let  rand =  0;                                        /* line 211 *//* line 212 */
-function fakepipename_handler (eh,mev) {               /* line 213 *//* line 214 */
+let  rand =  0;                                        /* line 212 *//* line 213 */
+function fakepipename_handler (eh,mev) {               /* line 214 *//* line 215 */
     rand =  rand+ 1;
-    /*  not very random, but good enough _ ;rand' must be unique within a single run *//* line 215 */
-    send ( eh, "", ( "/tmp/fakepipe".toString ()+  rand.toString ()) , mev)/* line 216 *//* line 217 *//* line 218 */
+    /*  not very random, but good enough _ ;rand' must be unique within a single run *//* line 216 */
+    send ( eh, "", ( "/tmp/fakepipe".toString ()+  rand.toString ()) , mev)/* line 217 *//* line 218 *//* line 219 */
 }
-                                                       /* line 219 */
+                                                       /* line 220 */
 class Switch1star_Instance_Data {
-  constructor () {                                     /* line 220 */
+  constructor () {                                     /* line 221 */
 
-    this.state =  "1";                                 /* line 221 *//* line 222 */
+    this.state =  "1";                                 /* line 222 *//* line 223 */
   }
 }
-                                                       /* line 223 */
-function switch1star_reset_handler (eh) {              /* line 224 */
+                                                       /* line 224 */
+function switch1star_reset_handler (eh) {              /* line 225 */
 
-    let  inst =  eh.instance_data;                     /* line 225 */
-    inst =  new Switch1star_Instance_Data ();          /* line 226 */;/* line 227 *//* line 228 */
+    let  inst =  eh.instance_data;                     /* line 226 */
+    inst =  new Switch1star_Instance_Data ();          /* line 227 */;/* line 228 *//* line 229 */
 }
 
-function switch1star_instantiate (reg,owner,name,template_data,arg) {/* line 229 */
+function switch1star_instantiate (reg,owner,name,template_data,arg) {/* line 230 */
 
-    let name_with_id = gensymbol ( "switch1*")         /* line 230 */;
+    let name_with_id = gensymbol ( "switch1*")         /* line 231 */;
 
-    let instp =  new Switch1star_Instance_Data ();     /* line 231 */;
-    return make_leaf ( name_with_id, owner, instp, "", switch1star_handler, switch1star_reset_handler)/* line 232 */;/* line 233 *//* line 234 */
+    let instp =  new Switch1star_Instance_Data ();     /* line 232 */;
+    return make_leaf ( name_with_id, owner, instp, "", switch1star_handler, switch1star_reset_handler)/* line 233 */;/* line 234 *//* line 235 */
 }
 
-function switch1star_handler (eh,mev) {                /* line 235 */
+function switch1star_handler (eh,mev) {                /* line 236 */
 
-    let  inst =  eh.instance_data;                     /* line 236 */
+    let  inst =  eh.instance_data;                     /* line 237 */
 
-    let whichOutput =  inst.state;                     /* line 237 */
-    if ( "" ==  mev.port) {                            /* line 238 */
-      if ( "1" ==  whichOutput) {                      /* line 239 */
-        forward ( eh, "1", mev)                        /* line 240 */
-        inst.state =  "*";                             /* line 241 */
+    let whichOutput =  inst.state;                     /* line 238 */
+    if ( "" ==  mev.port) {                            /* line 239 */
+      if ( "1" ==  whichOutput) {                      /* line 240 */
+        forward ( eh, "1", mev)                        /* line 241 */
+        inst.state =  "*";                             /* line 242 */
       }
-      else if ( "*" ==  whichOutput) {                 /* line 242 */
-        forward ( eh, "*", mev)                        /* line 243 */
+      else if ( "*" ==  whichOutput) {                 /* line 243 */
+        forward ( eh, "*", mev)                        /* line 244 */
       }
-      else {                                           /* line 244 */
-        send ( eh, "✗", "internal error bad state in switch1*", mev)/* line 245 *//* line 246 */
+      else {                                           /* line 245 */
+        send ( eh, "✗", "internal error bad state in switch1*", mev)/* line 246 *//* line 247 */
       }
     }
-    else if ( "reset" ==  mev.port) {                  /* line 247 */
-      inst.state =  "1";                               /* line 248 */
+    else if ( "reset" ==  mev.port) {                  /* line 248 */
+      inst.state =  "1";                               /* line 249 */
     }
-    else {                                             /* line 249 */
-      send ( eh, "✗", "internal error bad mevent for switch1*", mev)/* line 250 *//* line 251 */
-    }                                                  /* line 252 *//* line 253 */
+    else {                                             /* line 250 */
+      send ( eh, "✗", "internal error bad mevent for switch1*", mev)/* line 251 *//* line 252 */
+    }                                                  /* line 253 *//* line 254 */
 }
 
 class StringAccumulator {
-  constructor () {                                     /* line 254 */
+  constructor () {                                     /* line 255 */
 
-    this.s =  "";                                      /* line 255 *//* line 256 */
+    this.s =  "";                                      /* line 256 *//* line 257 */
   }
 }
-                                                       /* line 257 */
-function strcatstar_reset_handler (eh) {               /* line 258 */
-    eh.instance_data =  new StringAccumulator ();      /* line 259 */;/* line 260 *//* line 261 */
+                                                       /* line 258 */
+function strcatstar_reset_handler (eh) {               /* line 259 */
+    eh.instance_data =  new StringAccumulator ();      /* line 260 */;/* line 261 *//* line 262 */
 }
 
-function strcatstar_instantiate (reg,owner,name,template_data,arg) {/* line 262 */
+function strcatstar_instantiate (reg,owner,name,template_data,arg) {/* line 263 */
 
-    let name_with_id = gensymbol ( "String Concat *")  /* line 263 */;
+    let name_with_id = gensymbol ( "String Concat *")  /* line 264 */;
 
-    let instp =  new StringAccumulator ();             /* line 264 */;
-    return make_leaf ( name_with_id, owner, instp, "", strcatstar_handler, strcatstar_reset_handler)/* line 265 */;/* line 266 *//* line 267 */
+    let instp =  new StringAccumulator ();             /* line 265 */;
+    return make_leaf ( name_with_id, owner, instp, "", strcatstar_handler, strcatstar_reset_handler)/* line 266 */;/* line 267 *//* line 268 */
 }
 
-function strcatstar_handler (eh,mev) {                 /* line 268 */
+function strcatstar_handler (eh,mev) {                 /* line 269 */
 
-    let  accum =  eh.instance_data;                    /* line 269 */
-    if ( "" ==  mev.port) {                            /* line 270 */
-      accum.s =  ( accum.s.toString ()+  mev.payload.v.toString ()) /* line 271 */;
+    let  accum =  eh.instance_data;                    /* line 270 */
+    if ( "" ==  mev.port) {                            /* line 271 */
+      accum.s =  ( accum.s.toString ()+  mev.payload.v.toString ()) /* line 272 */;
     }
-    else if ( "fini" ==  mev.port) {                   /* line 272 */
-      send ( eh, "", accum.s, mev)                     /* line 273 */
+    else if ( "fini" ==  mev.port) {                   /* line 273 */
+      send ( eh, "", accum.s, mev)                     /* line 274 */
     }
-    else {                                             /* line 274 */
-      send ( eh, "✗", "internal error bad mevent for String Concat *", mev)/* line 275 *//* line 276 */
-    }                                                  /* line 277 *//* line 278 */
+    else {                                             /* line 275 */
+      send ( eh, "✗", "internal error bad mevent for String Concat *", mev)/* line 276 *//* line 277 */
+    }                                                  /* line 278 *//* line 279 */
 }
 
-function stop_instantiate (reg,owner,name,template_data,arg) {/* line 279 */
+function stop_instantiate (reg,owner,name,template_data,arg) {/* line 280 */
 
-    let name_with_id = gensymbol ( "Stop")             /* line 280 */;
+    let name_with_id = gensymbol ( "Stop")             /* line 281 */;
 
-    let inst =  null;                                  /* line 281 */
-    return make_leaf ( name_with_id, owner, inst, "", stop_handler, null)/* line 282 */;/* line 283 *//* line 284 */
+    let inst =  null;                                  /* line 282 */
+    return make_leaf ( name_with_id, owner, inst, "", stop_handler, null)/* line 283 */;/* line 284 *//* line 285 */
 }
 
-function stop_handler (eh,mev) {                       /* line 285 */
+function stop_handler (eh,mev) {                       /* line 286 */
 
-    let  inst =  eh.instance_data;                     /* line 286 */
+    let  inst =  eh.instance_data;                     /* line 287 */
 
-    let  parent =  eh.owner;                           /* line 287 */
+    let  parent =  eh.owner;                           /* line 288 */
 
-    let  s =  ( "   !!! stopping: '".toString ()+  ( parent.name.toString ()+  "'".toString ()) .toString ()) /* line 288 */;
-    console.error ( s);                                /* line 289 */
-                                                       /* line 290 */
-    parent.reset ( parent)                             /* line 291 */
-    send ( eh, "", mev.payload.v, mev)                 /* line 292 *//* line 293 *//* line 294 */
+    let  s =  ( "   !!! stopping: '".toString ()+  ( parent.name.toString ()+  "'".toString ()) .toString ()) /* line 289 */;
+    console.error ( s);                                /* line 290 */
+                                                       /* line 291 */
+    parent.reset ( parent)                             /* line 292 */
+    send ( eh, "", mev.payload.v, mev)                 /* line 293 *//* line 294 *//* line 295 */
 }
 
-/*  all of the the built_in leaves are listed here */  /* line 295 */
-/*  future: refactor this such that programmers can pick and choose which (lumps of) builtins are used in a specific project *//* line 296 *//* line 297 */
-function initialize_stock_components (reg) {           /* line 298 */
-    register_component ( reg,mkTemplate ( "1then2", null, deracer_instantiate))/* line 299 */
-    register_component ( reg,mkTemplate ( "1→2", null, deracer_instantiate))/* line 300 */
-    register_component ( reg,mkTemplate ( "trash", null, trash_instantiate))/* line 301 */
-    register_component ( reg,mkTemplate ( "🗑️", null, trash_instantiate))/* line 302 */
-    register_component ( reg,mkTemplate ( "🚫", null, stop_instantiate))/* line 303 *//* line 304 *//* line 305 */
-    register_component ( reg,mkTemplate ( "Read Text File", null, low_level_read_text_file_instantiate))/* line 306 */
-    register_component ( reg,mkTemplate ( "Ensure String Datum", null, ensure_string_datum_instantiate))/* line 307 *//* line 308 */
-    register_component ( reg,mkTemplate ( "syncfilewrite", null, syncfilewrite_instantiate))/* line 309 */
-    register_component ( reg,mkTemplate ( "String Concat", null, stringconcat_instantiate))/* line 310 */
-    register_component ( reg,mkTemplate ( "switch1*", null, switch1star_instantiate))/* line 311 */
-    register_component ( reg,mkTemplate ( "String Concat *", null, strcatstar_instantiate))/* line 312 */
-    /*  for fakepipe */                                /* line 313 */
-    register_component ( reg,mkTemplate ( "fakepipename", null, fakepipename_instantiate))/* line 314 *//* line 315 *//* line 316 */
+/*  all of the the built_in leaves are listed here */  /* line 296 */
+/*  future: refactor this such that programmers can pick and choose which (lumps of) builtins are used in a specific project *//* line 297 *//* line 298 */
+function initialize_stock_components (reg) {           /* line 299 */
+    register_component ( reg,mkTemplate ( "1then2", null, deracer_instantiate))/* line 300 */
+    register_component ( reg,mkTemplate ( "1→2", null, deracer_instantiate))/* line 301 */
+    register_component ( reg,mkTemplate ( "trash", null, trash_instantiate))/* line 302 */
+    register_component ( reg,mkTemplate ( "🗑️", null, trash_instantiate))/* line 303 */
+    register_component ( reg,mkTemplate ( "🚫", null, stop_instantiate))/* line 304 *//* line 305 *//* line 306 */
+    register_component ( reg,mkTemplate ( "Read Text File", null, low_level_read_text_file_instantiate))/* line 307 */
+    register_component ( reg,mkTemplate ( "Ensure String Datum", null, ensure_string_datum_instantiate))/* line 308 *//* line 309 */
+    register_component ( reg,mkTemplate ( "syncfilewrite", null, syncfilewrite_instantiate))/* line 310 */
+    register_component ( reg,mkTemplate ( "String Concat", null, stringconcat_instantiate))/* line 311 */
+    register_component ( reg,mkTemplate ( "switch1*", null, switch1star_instantiate))/* line 312 */
+    register_component ( reg,mkTemplate ( "String Concat *", null, strcatstar_instantiate))/* line 313 */
+    /*  for fakepipe */                                /* line 314 */
+    register_component ( reg,mkTemplate ( "fakepipename", null, fakepipename_instantiate))/* line 315 *//* line 316 *//* line 317 */
 }
