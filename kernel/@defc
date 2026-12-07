@@ -1,4 +1,5 @@
 #!/bin/bash
+
 # defin T2TVERBOSE if you want to trace all .rwr rule enters and exits
 #export T2TVERBOSE=1
 
